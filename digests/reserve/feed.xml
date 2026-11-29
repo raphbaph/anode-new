@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-11-29</title>
+      <link>https://www.anode.gg/digests/reserve/2026-11-29/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-29/</guid>
+      <pubDate>Sun, 29 Nov 2026 09:40:00 +0000</pubDate>
+      <description>No proposals or RFCs this window. One off-topic topic and post added in Uncategorized; no governance activity.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-11-28</title>
       <link>https://www.anode.gg/digests/reserve/2026-11-28/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-28/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-10-24/</guid>
       <pubDate>Sat, 24 Oct 2026 09:40:00 +0000</pubDate>
       <description>No new topics or posts on the Reserve Protocol forum in this window.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-10-23</title>
-      <link>https://www.anode.gg/digests/reserve/2026-10-23/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-10-23/</guid>
-      <pubDate>Fri, 23 Oct 2026 09:40:00 +0000</pubDate>
-      <description>Two new RFCs opened on eUSD: a staking and overcollateralization consultation by Raphael_Anode (Anode) and a Revenue Share Programme update from ham.</description>
     </item>
   </channel>
 </rss>
