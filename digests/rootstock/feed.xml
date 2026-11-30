@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-11-30</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-11-30/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-30/</guid>
+      <pubDate>Mon, 30 Nov 2026 09:40:00 +0000</pubDate>
+      <description>Discussion continues on the 2606 builder activation after the Boltz outage hit Geyser, with Eren_DAOplomats asking how the now-paused activation fits the builder rewards criteria.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-11-29</title>
       <link>https://www.anode.gg/digests/rootstock/2026-11-29/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-29/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-10-25/</guid>
       <pubDate>Sun, 25 Oct 2026 09:40:00 +0000</pubDate>
       <description>No new topics or posts on the Rootstock Collective forum in this window.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-10-24</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-10-24/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-10-24/</guid>
-      <pubDate>Sat, 24 Oct 2026 09:40:00 +0000</pubDate>
-      <description>Predge posted a Milestone 1 update and a correction on grant 2610; IBUKI replied on acceptance criteria. No new topics.</description>
     </item>
   </channel>
 </rss>
