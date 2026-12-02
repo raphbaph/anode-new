@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-02</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-02/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-02/</guid>
+      <pubDate>Wed, 02 Dec 2026 09:40:00 +0000</pubDate>
+      <description>One new post on the DTF deprecation class wind-downs thread listing four forum polls on swapping each basket into USDC first; no new topics.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-01</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-01/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-01/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-10-27/</guid>
       <pubDate>Tue, 27 Oct 2026 09:40:00 +0000</pubDate>
       <description>Proposal-spam protection for vlRSR governance promoted to IP with voting Oct 28-30; eUSD mandate and methodology V2 passed its on-chain vote.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-10-26</title>
-      <link>https://www.anode.gg/digests/reserve/2026-10-26/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-10-26/</guid>
-      <pubDate>Mon, 26 Oct 2026 09:40:00 +0000</pubDate>
-      <description>No new topics or posts on the Reserve Protocol forum in this window.</description>
     </item>
   </channel>
 </rss>
