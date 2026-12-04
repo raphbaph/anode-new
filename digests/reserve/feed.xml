@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-04</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-04/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-04/</guid>
+      <pubDate>Fri, 04 Dec 2026 09:40:00 +0000</pubDate>
+      <description>New RFC updates the eUSD Revenue Share programme for Ugly Cash and Sentz, with loan and bridge adjustments during UGLYCASH&#x27;s Base to Ethereum migration.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-03</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-03/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-03/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-10-29/</guid>
       <pubDate>Thu, 29 Oct 2026 09:40:00 +0000</pubDate>
       <description>No new topics or posts on the Reserve Protocol forum in this window.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-10-28</title>
-      <link>https://www.anode.gg/digests/reserve/2026-10-28/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-10-28/</guid>
-      <pubDate>Wed, 28 Oct 2026 09:40:00 +0000</pubDate>
-      <description>sagix.io supports the vlRSR proposal-spam protection IP but requests a 3-month lock-up for legacy DTFs, citing an active attack on ixEDEL.</description>
     </item>
   </channel>
 </rss>
