@@ -33,10 +33,10 @@ function renderKpis(d) {
   const protocolCount = d.burns.filter((b) => b.kind === "protocol").length;
   const treasuryCount = d.burns.filter((b) => b.kind === "treasury").length;
   const cards = [
-    { label: "Total RSR burned", value: compact(d.totals.all), note: `${fmt(d.totals.all)} RSR`, cls: "" },
-    { label: "Protocol buyback burns", value: compact(d.totals.protocol), note: `${protocolCount} transfers, market-purchased`, cls: "acid" },
-    { label: "Treasury burns (gauge)", value: compact(d.totals.treasury), note: `${treasuryCount} burns at ${d.gauge.multiple}x`, cls: "orange" },
-    { label: "Share of total supply", value: `${d.supply.burned_pct_of_total}%`, note: `of ${compact(d.token.total_supply)} RSR sent to the dead address`, cls: "" },
+    { label: "Total RSR burned", value: compact(d.totals.all), note: `${fmt(d.totals.all)} RSR sent to 0x…dEaD`, cls: "" },
+    { label: "Protocol burns", value: compact(d.totals.protocol), note: `${protocolCount} executor transfers (market + Safe)`, cls: "acid" },
+    { label: "Treasury burns", value: compact(d.totals.treasury), note: `${treasuryCount} gauge settlements at ${d.gauge.multiple}x`, cls: "orange" },
+    { label: "Share of total supply", value: `${d.supply.burned_pct_of_total}%`, note: `of ${compact(d.token.total_supply)} RSR, totalSupply() unchanged`, cls: "" },
   ];
   $("burn-kpis").innerHTML = cards
     .map(
@@ -59,37 +59,37 @@ function renderVerdict(d) {
 
   const amountLine =
     p.shortfall <= 1
-      ? `<b>Amounts are correct.</b> Against ${fmt(p.expected_treasury_since_start)} RSR implied by the rule, ${fmt(
+      ? `<b>Amounts match.</b> The rule required ${fmt(p.expected_treasury_since_start)} RSR in treasury burns. Actual burns total ${fmt(
           p.actual_treasury_since_start
-        )} RSR has been burned, a gap of ${p.shortfall.toFixed(2)} RSR.`
-      : `<b>Amounts are short.</b> The rule implies ${fmt(p.expected_treasury_since_start)} RSR of treasury burns since ${d.gauge.policy_start}; ${fmt(
+        )} RSR, within ${p.shortfall.toFixed(2)} RSR of exact.`
+      : `<b>Amounts are short.</b> The rule required ${fmt(p.expected_treasury_since_start)} RSR in treasury burns since ${d.gauge.policy_start}. Only ${fmt(
           p.actual_treasury_since_start
-        )} RSR has been burned.`;
+        )} RSR has settled.`;
 
   const worst = d.compliance
     .filter((r) => r.days_protocol_to_treasury !== null)
     .sort((a, b) => b.days_protocol_to_treasury - a.days_protocol_to_treasury)[0];
 
   const timingLine = worst
-    ? `<b>Timing is not.</b> The slowest burn took <b>${worst.days_protocol_to_treasury} days</b> from the protocol burn to the treasury burn that settles it, against the 28 day timelock the wallet enforces.`
+    ? `<b>Timing does not.</b> The slowest settlement took <b>${worst.days_protocol_to_treasury} days</b> from protocol burn to treasury burn, against a 28 day timelock floor.`
     : "";
 
   const cadenceLine =
     gap !== null && gap > 0
-      ? `<b>A protocol burn is overdue.</b> The series has run every ${d.cadence.median_gap_days} days; the last was ${d.cadence.last_protocol_burn}, so the next was expected around ${d.cadence.next_expected}, ${gap} days ago. Until it happens, no treasury burn is owed.`
+      ? `<b>The next trigger is overdue.</b> Protocol burns have run on a ${d.cadence.median_gap_days} day median cadence. The last settled on ${d.cadence.last_protocol_burn}, putting the next around ${d.cadence.next_expected}, ${gap} days ago. No new treasury burn is owed until that protocol transfer lands.`
       : "";
 
   const openLine = missing.length
-    ? `<b>${missing.length} implied treasury burn${missing.length > 1 ? "s" : ""} not yet executed.</b>`
-    : `<b>Every implied treasury burn has been executed.</b>`;
+    ? `<b>${missing.length} implied treasury burn${missing.length > 1 ? "s" : ""} still unsettled.</b>`
+    : `<b>No treasury obligation is open.</b>`;
 
   $("burn-verdict").innerHTML = `
-    <h2>The gauge is followed on amount, and missed on schedule.</h2>
-    <p>${amountLine} Each of the ${p.protocol_burns_since_start} protocol burns since the gauge vote has a matching treasury burn at exactly ${d.gauge.multiple}x.</p>
+    <h2>Amounts match the gauge. Timing does not.</h2>
+    <p>${amountLine} Every post-vote protocol burn has been matched at ${d.gauge.multiple}x (${p.protocol_burns_since_start} in total).</p>
     <p>${timingLine}</p>
     <p>${cadenceLine}</p>
-    <p>${openLine} Gauge: <b>${d.gauge.label}</b>${
-      gauge ? `, chosen ${gauge.closed} with ${fmt(gauge.scores[gauge.winner])} RSR of first-choice support` : ""
+    <p>${openLine} Active gauge: <b>${d.gauge.label}</b>${
+      gauge ? `, ratified ${gauge.closed} with ${fmt(gauge.scores[gauge.winner])} RSR in first-choice votes` : ""
     }. Rule: ${d.gauge.rule}.</p>
   `;
 }
@@ -262,7 +262,7 @@ function renderDecomposition(d) {
 
   if (x.safe_share_pct != null) {
     $("burn-decomp-note").textContent =
-      `Across the ${x.reconciled_burns} burns that reconcile to the wei, ${compact(x.totals.safe)} of ${compact(x.totals.burned)} RSR came from the Safe rather than the market, ${x.safe_share_pct}% of the total. Market purchases cost $${fmt(x.totals.usdc, 0)} in USDC, an average of $${Number(x.avg_buy_price).toFixed(6)} per RSR.`;
+      `Protocol burns are not purely open-market buybacks. Across the ${x.reconciled_burns} burns reconciled to the wei, ${x.safe_share_pct}% (${compact(x.totals.safe)} of ${compact(x.totals.burned)} RSR) came directly from the treasury Safe rather than market purchases. The market-bought portion spent $${fmt(x.totals.usdc, 0)} in USDC at an average execution price of $${Number(x.avg_buy_price).toFixed(6)} per RSR.`;
   }
 
   const src = (x.usdc_sources || [])
@@ -272,6 +272,45 @@ function renderDecomposition(d) {
     )
     .join("");
   $("burn-usdc-sources").innerHTML = src ? `<ul class="burn-src-list">${src}</ul>` : "";
+}
+
+/* ------------------------------------------------------ revenue chart */
+
+function renderRevenue(d) {
+  const r = d.revenue || {};
+  const rows = r.monthly || [];
+  if (!rows.length) return;
+
+  const W = 1000, H = 300, P = { t: 16, r: 14, b: 46, l: 62 };
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const maxY = Math.max(...rows.map((m) => (m.rsr_leg_usd || 0) + (m.usdc_buys || 0)));
+  const y = (v) => P.t + ih - (ih * v) / (maxY * 1.12);
+  const slot = iw / rows.length;
+  const bw = Math.min(13, slot / 3.1);
+  const svg = el("svg", { class: "burn-chart", viewBox: `0 0 ${W} ${H}`, role: "img" });
+
+  for (let i = 0; i <= 4; i++) {
+    const v = (maxY * 1.12 * i) / 4;
+    svg.appendChild(el("line", { class: "burn-grid", x1: P.l, x2: W - P.r, y1: y(v), y2: y(v) }));
+    svg.appendChild(el("text", { x: P.l - 10, y: y(v) + 3, "text-anchor": "end" }, "$" + compact(v)));
+  }
+
+  rows.forEach((m, i) => {
+    const cx = P.l + slot * i + slot / 2;
+    const leg = m.rsr_leg_usd || 0, usdc = m.usdc_buys || 0;
+    if (leg > 0) svg.appendChild(el("rect", { x: cx - bw - 2, y: y(leg), width: bw, height: Math.max(1.5, y(0) - y(leg)), fill: C.acid }));
+    if (usdc > 0) svg.appendChild(el("rect", { x: cx + 2, y: y(usdc), width: bw, height: Math.max(1.5, y(0) - y(usdc)), fill: C.blue }));
+    svg.appendChild(el("text", { x: cx, y: H - 26, "text-anchor": "middle", transform: `rotate(-38 ${cx} ${H - 26})` }, m.month.slice(2)));
+  });
+
+  svg.appendChild(el("line", { class: "burn-axis", x1: P.l, x2: W - P.r, y1: P.t + ih, y2: P.t + ih }));
+  $("burn-chart-revenue").appendChild(svg);
+
+  const dep = r.deprecation || {};
+  if (r.leg_drop_usd && dep.monthly_fees_usd != null) {
+    $("burn-revenue-note").textContent =
+      `Value routed through the RSR burn leg fell from $${fmt(r.leg_avg_usd_pre, 0)} a month (March to June) to $${fmt(r.leg_avg_usd_post, 0)} a month (August to November), a drop of $${fmt(r.leg_drop_usd, 0)} a month. Winding down the four deprecated DTFs accounts for $${fmt(dep.annual_fees_usd, 0)} in annual fees, or $${fmt(dep.monthly_fees_usd, 0)} a month, explaining ${dep.share_of_drop_pct}% of the decline. The rest is unexplained by deprecation.`;
+  }
 }
 
 /* ------------------------------------------------------ compliance table */
@@ -299,7 +338,7 @@ function renderCompliance(d) {
     .join("");
 
   $("burn-compliance-note").textContent =
-    `Policy start ${d.gauge.policy_start}: every protocol burn after this date implies a treasury burn of exactly ${d.gauge.multiple}x its size. Lag runs from the protocol burn to the treasury burn that settles it.`;
+    `Effective ${d.gauge.policy_start}, every protocol burn creates a treasury burn obligation of ${d.gauge.multiple}x its size. Each row pairs a post-vote protocol transfer with its matching treasury settlement and measures lag in calendar days against the 28 day timelock floor.`;
 }
 
 /* ---------------------------------------------------------------- ledger */
@@ -318,7 +357,7 @@ function renderLedger(d) {
       </tr>`;
     })
     .join("");
-  $("burn-ledger-count").textContent = `${d.burns.length} transfers into the burn address`;
+  $("burn-ledger-count").textContent = `${d.burns.length} mainnet transfers to 0x…dEaD, newest first, including dust.`;
 }
 
 /* ------------------------------------------------------------------ boot */
@@ -336,6 +375,7 @@ fetch("/burn/data.json")
     renderCumulative(d);
     renderMonthly(d);
     renderDecomposition(d);
+    renderRevenue(d);
     renderCompliance(d);
     renderLedger(d);
     $("burn-loading").style.display = "none";

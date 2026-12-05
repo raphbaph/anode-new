@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05 16:37 UTC",
+ "generated_at": "2026-12-05 20:08 UTC",
  "token": {
   "symbol": "RSR",
   "address": "0x320623b8e4ff03373931769a31fc52a4e78b5d70",
@@ -113,6 +113,98 @@
     "usdc": 10591.37
    }
   ]
+ },
+ "revenue": {
+  "trader": "0x6E20823cA50aA026b99789c8D468a01f8aA3581C",
+  "monthly": [
+   {
+    "month": "2026-01",
+    "rsr_leg": 4033353.127188,
+    "rsr_leg_usd": 10352.61,
+    "usdc_buys": 9215.61,
+    "price": 0.00256675
+   },
+   {
+    "month": "2026-02",
+    "rsr_leg": 5375262.219437,
+    "rsr_leg_usd": 8601.71,
+    "usdc_buys": 0,
+    "price": 0.00160024
+   },
+   {
+    "month": "2026-03",
+    "rsr_leg": 8702109.344799,
+    "rsr_leg_usd": 14123.18,
+    "usdc_buys": 17668.0,
+    "price": 0.00162296
+   },
+   {
+    "month": "2026-04",
+    "rsr_leg": 8033996.770662,
+    "rsr_leg_usd": 13016.76,
+    "usdc_buys": 16602.57,
+    "price": 0.00162021
+   },
+   {
+    "month": "2026-05",
+    "rsr_leg": 10146415.660774,
+    "rsr_leg_usd": 18435.94,
+    "usdc_buys": 5254.73,
+    "price": 0.00181699
+   },
+   {
+    "month": "2026-06",
+    "rsr_leg": 8102784.232414,
+    "rsr_leg_usd": 10923.85,
+    "usdc_buys": 7662.15,
+    "price": 0.00134816
+   },
+   {
+    "month": "2026-07",
+    "rsr_leg": 365402.159029,
+    "rsr_leg_usd": 445.9,
+    "usdc_buys": 12371.46,
+    "price": 0.0012203
+   },
+   {
+    "month": "2026-08",
+    "rsr_leg": 1450594.915919,
+    "rsr_leg_usd": 1876.65,
+    "usdc_buys": 22955.45,
+    "price": 0.00129371
+   },
+   {
+    "month": "2026-09",
+    "rsr_leg": 1620514.258669,
+    "rsr_leg_usd": 2454.61,
+    "usdc_buys": 18377.94,
+    "price": 0.00151471
+   },
+   {
+    "month": "2026-10",
+    "rsr_leg": 3119860.835757,
+    "rsr_leg_usd": 5466.78,
+    "usdc_buys": 11449.25,
+    "price": 0.00175225
+   },
+   {
+    "month": "2026-11",
+    "rsr_leg": 996255.843825,
+    "rsr_leg_usd": 1384.17,
+    "usdc_buys": 0,
+    "price": 0.00138937
+   }
+  ],
+  "leg_avg_usd_pre": 14124.93,
+  "leg_avg_usd_post": 2795.55,
+  "leg_drop_usd": 11329.38,
+  "deprecation": {
+   "dtf_count": 4,
+   "tvl_usd": 268000,
+   "annual_fees_usd": 9350,
+   "monthly_fees_usd": 779.17,
+   "share_of_drop_pct": 6.88
+  }
  },
  "burns": [
   {

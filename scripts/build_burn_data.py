@@ -41,6 +41,12 @@ SLOWER_WALLET = "0x0774dF07205a5E9261771b19afa62B6e757f7eF8"
 # sends the sum to the burn address.
 BURN_EXECUTOR = "0x870fbd1AC1f5ffaf69217668054857C070216b2d"
 TREASURY_SAFE = "0xcbca96091f43c024730a020e57515a18b5dc633b"
+# RevenueTraderP1: converts protocol fees and forwards RSR to the Safe and to a
+# second distributor. Its inflow is the read on protocol revenue reaching burns.
+REVENUE_TRADER = "0x6E20823cA50aA026b99789c8D468a01f8aA3581C"
+
+# The four November 2026 wind-down RFCs, per their authors' own figures.
+DEPRECATION = {"dtf_count": 4, "tvl_usd": 268000, "annual_fees_usd": 9350}
 
 # Executors of the protocol buyback-and-burn series.
 PROTOCOL_EXECUTORS = {
@@ -252,6 +258,116 @@ def decompose_burns(burns, flows):
     }
 
 
+def fetch_revenue_leg(max_pages=24):
+    """Monthly RSR sent into the RevenueTrader, the leg that collapsed in July.
+
+    The trader forwards RSR to the treasury Safe and to a second distributor, so
+    the inflow is the cleanest read on how much protocol revenue is reaching the
+    burn path in RSR form.
+    """
+    import urllib.parse
+    from collections import defaultdict
+
+    rows = []
+    params = {}
+    for _ in range(max_pages):
+        url = f"{BLOCKSCOUT}/addresses/{REVENUE_TRADER}/token-transfers"
+        if params:
+            url += "?" + urllib.parse.urlencode(params)
+        d = get_json(url)
+        rows.extend(d.get("items") or [])
+        params = d.get("next_page_params") or {}
+        if not params:
+            break
+        time.sleep(0.4)
+
+    monthly = defaultdict(float)
+    for i in rows:
+        tok = i.get("token") or {}
+        if (tok.get("symbol") or "").upper() != "RSR":
+            continue
+        to = ((i.get("to") or {}).get("hash") or "").lower()
+        if to != REVENUE_TRADER.lower():
+            continue
+        try:
+            amt = int(i.get("total", {}).get("value", "0")) / 1e18
+        except Exception:
+            continue
+        m = (i.get("timestamp") or "")[:7]
+        if m:
+            monthly[m] += amt
+    return dict(monthly)
+
+
+def fetch_price_monthly():
+    """Average RSR price per month, for converting the RSR leg to dollars."""
+    from datetime import datetime, timezone
+
+    try:
+        req = urllib.request.Request(
+            "https://api.coingecko.com/api/v3/coins/reserve-rights-token/market_chart"
+            "?vs_currency=usd&days=365&interval=daily",
+            headers={"User-Agent": "anode-rsr-burn-dashboard/1.0", "Accept": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=45) as r:
+            d = json.loads(r.read())
+        buckets = {}
+        for ts, p in d.get("prices") or []:
+            m = datetime.fromtimestamp(ts / 1000, tz=timezone.utc).strftime("%Y-%m")
+            buckets.setdefault(m, []).append(p)
+        return {m: round(sum(v) / len(v), 8) for m, v in sorted(buckets.items())}
+    except Exception as e:
+        print(f"warning: price fetch failed ({e})", file=sys.stderr)
+        return {}
+
+
+def build_revenue(burns, leg, prices):
+    """Monthly revenue reaching the burn path, plus the deprecation comparison."""
+    usdc_by_month = {}
+    for b in burns:
+        if b["kind"] == "protocol" and b.get("decomposed"):
+            usdc_by_month[b["date"][:7]] = usdc_by_month.get(b["date"][:7], 0) + (b.get("usdc") or 0)
+
+    months = sorted(m for m in leg if m >= "2026-01")
+    rows = []
+    for m in months:
+        px = prices.get(m)
+        leg_rsr = leg[m]
+        rows.append({
+            "month": m,
+            "rsr_leg": round(leg_rsr, 6),
+            "rsr_leg_usd": round(leg_rsr * px, 2) if px else None,
+            "usdc_buys": round(usdc_by_month.get(m, 0), 2),
+            "price": px,
+        })
+
+    # the collapse: compare the run before July with the run after
+    early = [r["rsr_leg_usd"] for r in rows if r["month"] in ("2026-03", "2026-04", "2026-05", "2026-06") and r["rsr_leg_usd"]]
+    late = [r["rsr_leg_usd"] for r in rows if r["month"] in ("2026-08", "2026-09", "2026-10", "2026-11") and r["rsr_leg_usd"]]
+    avg_early = round(sum(early) / len(early), 2) if early else None
+    avg_late = round(sum(late) / len(late), 2) if late else None
+    drop = round(avg_early - avg_late, 2) if (avg_early and avg_late) else None
+
+    dep = DEPRECATION
+    monthly_fees = round(dep["annual_fees_usd"] / 12, 2)
+    share = round(100 * monthly_fees / drop, 2) if drop else None
+
+    return {
+        "trader": REVENUE_TRADER,
+        "monthly": rows,
+        "leg_avg_usd_pre": avg_early,
+        "leg_avg_usd_post": avg_late,
+        "leg_drop_usd": drop,
+        "deprecation": {
+            "dtf_count": dep["dtf_count"],
+            "tvl_usd": dep["tvl_usd"],
+            "annual_fees_usd": dep["annual_fees_usd"],
+            "monthly_fees_usd": monthly_fees,
+            "share_of_drop_pct": share,
+        },
+    }
+
+
 def treasury_timings():
     """Initiation and completion dates for the treasury withdrawals."""
     try:
@@ -362,6 +478,16 @@ def main():
         if b["kind"] == "treasury":
             b["timing"] = {k: v for k, v in timings.items() if v.get("completed") == b["date"]} or None
 
+    # Revenue context: the RSR leg that feeds the burn path, and what deprecation costs.
+    revenue = {"monthly": [], "deprecation": {}}
+    try:
+        leg = fetch_revenue_leg()
+        prices = fetch_price_monthly()
+        revenue = build_revenue(burns, leg, prices)
+        print(f"  revenue leg months: {len(revenue['monthly'])}", file=sys.stderr)
+    except Exception as e:
+        print(f"warning: revenue leg failed ({e})", file=sys.stderr)
+
     compliance = build_compliance(burns, policy_start)
     med_gap, next_expected = cadence(burns)
 
@@ -421,6 +547,7 @@ def main():
         },
         "compliance": compliance,
         "decomposition": decomp,
+        "revenue": revenue,
         "burns": burns,
     }
     json.dump(data, open(OUT, "w"), indent=1)

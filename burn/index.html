@@ -88,9 +88,11 @@
             <p class="page-kicker">Tools / Reserve Protocol</p>
             <h1 id="page-title">The RSR burn,<br /><em>audited.</em></h1>
             <p class="page-deck">
-              Every RSR ever sent to the burn address, classified by who sent it, checked against
-              the burn gauge rule holders ratified in September 2026, and measured for punctuality.
-              Burns are an accounting claim until they are a transaction.
+              Every RSR transfer to the dead address on Ethereum mainnet, classified by sender,
+              reconciled against the September 2026 burn gauge, and timed against the 28 day
+              treasury lock. The ledger separates market buybacks from treasury contributions so
+              holders can verify what was burned, where it came from, and whether it arrived on
+              time.
             </p>
             <div class="page-meta">
               <span>Ethereum mainnet</span>
@@ -112,17 +114,17 @@
             <div class="burn-section" id="burn-cumulative">
               <div class="burn-sec-head">
                 <div class="burn-eyebrow">Cumulative</div>
-                <h2 class="burn-sec-title">How the burn has accumulated</h2>
+                <h2 class="burn-sec-title">How the burn has <em>accumulated</em></h2>
                 <p class="burn-sec-note">
-                  Running total of RSR transferred into the burn address. The acid line is RSR bought
-                  on the market and burned; the orange line is treasury RSR burned under the gauge,
-                  which only begins after the setting was ratified.
+                  Running total of RSR sent to the dead address. Protocol burns accumulated steadily
+                  before the September 2026 gauge vote, then treasury burns under the 4x rule
+                  overtook the pace once withdrawals cleared the timelock.
                 </p>
               </div>
               <div class="burn-chart-card">
                 <div class="burn-legend">
-                  <span class="burn-legend-item"><span class="burn-swatch acid"></span>Protocol buyback</span>
-                  <span class="burn-legend-item"><span class="burn-swatch orange"></span>Treasury (gauge)</span>
+                  <span class="burn-legend-item"><span class="burn-swatch acid"></span>Protocol burns</span>
+                  <span class="burn-legend-item"><span class="burn-swatch orange"></span>Treasury gauge</span>
                   <span class="burn-legend-item"><span class="burn-swatch blue"></span>Gauge ratified</span>
                 </div>
                 <div id="burn-chart-cumulative" aria-label="Cumulative RSR burned over time"></div>
@@ -132,16 +134,17 @@
             <div class="burn-section" id="burn-monthly">
               <div class="burn-sec-head">
                 <div class="burn-eyebrow">Cadence</div>
-                <h2 class="burn-sec-title">Burn by month</h2>
+                <h2 class="burn-sec-title">Burn volume by <em>month</em></h2>
                 <p class="burn-sec-note">
-                  The protocol series has run roughly monthly. Treasury burns only appear once a
-                  protocol burn exists, and land after the wallet's 28 day timelock.
+                  Protocol burns trigger the treasury obligation, so cadence sets the whole
+                  schedule. Protocol transfers have run roughly monthly, while treasury burns land
+                  only after a protocol burn settles and clears the wallet's 28 day timelock.
                 </p>
               </div>
               <div class="burn-chart-card">
                 <div class="burn-legend">
-                  <span class="burn-legend-item"><span class="burn-swatch acid"></span>Protocol buyback</span>
-                  <span class="burn-legend-item"><span class="burn-swatch orange"></span>Treasury (gauge)</span>
+                  <span class="burn-legend-item"><span class="burn-swatch acid"></span>Protocol burns</span>
+                  <span class="burn-legend-item"><span class="burn-swatch orange"></span>Treasury gauge</span>
                 </div>
                 <div id="burn-chart-monthly" aria-label="RSR burned per month"></div>
               </div>
@@ -150,13 +153,13 @@
             <div class="burn-section" id="burn-anatomy">
               <div class="burn-sec-head">
                 <div class="burn-eyebrow">Anatomy</div>
-                <h2 class="burn-sec-title">What a protocol burn is made of</h2>
+                <h2 class="burn-sec-title">Market buybacks versus <em>Safe transfers</em></h2>
                 <p class="burn-sec-note" id="burn-decomp-note"></p>
               </div>
               <div class="burn-chart-card">
                 <div class="burn-legend">
-                  <span class="burn-legend-item"><span class="burn-swatch acid"></span>Bought with USDC</span>
-                  <span class="burn-legend-item"><span class="burn-swatch blue"></span>Contributed from the Safe</span>
+                  <span class="burn-legend-item"><span class="burn-swatch acid"></span>Market-bought (USDC)</span>
+                  <span class="burn-legend-item"><span class="burn-swatch blue"></span>Treasury Safe RSR</span>
                 </div>
                 <div id="burn-chart-decomposition" aria-label="Protocol burn split by funding source"></div>
                 <div class="burn-sources">
@@ -166,10 +169,25 @@
               </div>
             </div>
 
+            <div class="burn-section" id="burn-revenue">
+              <div class="burn-sec-head">
+                <div class="burn-eyebrow">Revenue context</div>
+                <h2 class="burn-sec-title">Monthly value reaching the <em>burn path</em></h2>
+                <p class="burn-sec-note" id="burn-revenue-note"></p>
+              </div>
+              <div class="burn-chart-card">
+                <div class="burn-legend">
+                  <span class="burn-legend-item"><span class="burn-swatch acid"></span>RSR leg (USD)</span>
+                  <span class="burn-legend-item"><span class="burn-swatch blue"></span>USDC market buys</span>
+                </div>
+                <div id="burn-chart-revenue" aria-label="Monthly value reaching the burn path"></div>
+              </div>
+            </div>
+
             <div class="burn-section" id="burn-schedule">
               <div class="burn-sec-head">
                 <div class="burn-eyebrow">Gauge compliance</div>
-                <h2 class="burn-sec-title">Was the multiple applied?</h2>
+                <h2 class="burn-sec-title">Every post-vote burn, checked against <em>4x</em></h2>
                 <p class="burn-sec-note" id="burn-compliance-note"></p>
               </div>
               <div class="burn-table-wrap">
@@ -178,8 +196,8 @@
                     <tr>
                       <th>Protocol burn</th>
                       <th class="num">Protocol RSR</th>
-                      <th class="num">Treasury owed (4x)</th>
-                      <th class="num">Treasury burned</th>
+                      <th class="num">Owed (4x)</th>
+                      <th class="num">Burned</th>
                       <th class="num">Lag</th>
                       <th>Status</th>
                     </tr>
@@ -192,7 +210,7 @@
             <div class="burn-section" id="burn-ledger">
               <div class="burn-sec-head">
                 <div class="burn-eyebrow">Ledger</div>
-                <h2 class="burn-sec-title">Every burn transfer</h2>
+                <h2 class="burn-sec-title">Every burn <em>transfer</em></h2>
                 <p class="burn-sec-note" id="burn-ledger-count"></p>
               </div>
               <div class="burn-table-wrap">
@@ -203,7 +221,7 @@
                       <th>Kind</th>
                       <th class="num">RSR</th>
                       <th>Sender</th>
-                      <th>Transaction</th>
+                      <th>Tx</th>
                     </tr>
                   </thead>
                   <tbody id="burn-ledger-body"></tbody>
@@ -214,50 +232,53 @@
             <div class="burn-section" id="burn-method">
               <div class="burn-sec-head">
                 <div class="burn-eyebrow">Method and limits</div>
-                <h2 class="burn-sec-title">What this does and does not prove</h2>
+                <h2 class="burn-sec-title">What the chain proves, and what it <em>infers</em></h2>
               </div>
               <div class="burn-notes">
                 <div class="burn-note">
-                  <h3>A transfer, not a burn call</h3>
+                  <h3>Transfer, not a burn call</h3>
                   <p>
-                    RSR is not destroyed through a burn function. It is transferred to
-                    <code>0x…dEaD</code>, which is unrecoverable, so supply leaves circulation while
-                    <code>totalSupply()</code> still reports roughly 100B. The headline is share of
-                    total supply sent to the dead address, not a supply decrease.
+                    RSR has no active supply destruction here. Tokens are transferred to
+                    <code>0x…dEaD</code>, an unrecoverable address, removing them from circulation
+                    while <code>totalSupply()</code> remains at 100B. The headline percentage
+                    measures share of total supply sent to the dead address, not a reduction in
+                    contract supply.
                   </p>
                 </div>
                 <div class="burn-note">
-                  <h3>How burns are classified</h3>
+                  <h3>Inferred sender labels</h3>
                   <p>
                     Treasury burns are transfers from the SlowerWallet. Protocol burns are transfers
-                    from the executor wallet that runs the buyback series. The classification is not
-                    taken on trust: the treasury burns equal exactly four times the protocol burns
-                    that followed the gauge vote, which is the arithmetic High burn prescribes.
+                    from the executor address that runs the monthly series. Neither label comes from
+                    a signed statement by the protocol. Attribution is inferred from the recurring
+                    cadence and the exact 4x ratio between treasury and protocol transfers after the
+                    September 2026 gauge vote.
                   </p>
                 </div>
                 <div class="burn-note">
-                  <h3>What a protocol burn contains</h3>
+                  <h3>Protocol burn decomposition</h3>
                   <p>
-                    Not all of it is market buying. The executor receives USDC, swaps it for RSR, and
-                    also receives RSR directly from the treasury Safe before sending both to the burn
-                    address. Only burns whose two components reconcile to the wei are split here;
-                    older ones are left unsplit rather than estimated.
+                    A protocol burn is not pure market buying. The executor swaps incoming USDC for
+                    RSR and also receives RSR directly from the treasury Safe before sending the
+                    combined balance to <code>0x…dEaD</code>. Only burns whose two legs reconcile to
+                    the wei are split in the anatomy chart. Earlier burns are left unsplit rather
+                    than estimated.
                   </p>
                 </div>
                 <div class="burn-note">
-                  <h3>What punctuality means</h3>
+                  <h3>Punctuality and the timelock floor</h3>
                   <p>
-                    The treasury wallet enforces a 28 day timelock between initiating a withdrawal and
-                    completing it, so 28 days is the floor, not the target. Lag is measured from the
-                    protocol burn to the treasury burn that settles it.
+                    The SlowerWallet enforces a 28 day timelock between initiating a withdrawal and
+                    completing it. Punctuality is measured against that 28 day floor, counting days
+                    from the protocol burn to the treasury burn that settles it.
                   </p>
                 </div>
                 <div class="burn-note">
-                  <h3>Scope</h3>
+                  <h3>Scope and dust</h3>
                   <p>
-                    Ethereum mainnet only. Transfers under 1,000 RSR are kept in the totals but left
-                    out of the charts so dust does not distort the shape. This is a reading of public
-                    chain data, not an audit.
+                    Ethereum mainnet only. Transfers below 1,000 RSR remain in the ledger and
+                    totals, but are excluded from the charts so dust does not distort the series.
+                    These figures are a reading of public chain state, not a formal code audit.
                   </p>
                 </div>
               </div>
