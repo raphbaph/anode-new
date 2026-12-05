@@ -1,0 +1,37 @@
+name: Refresh burn data
+
+# Regenerates burn/data.json from public chain data so /burn/ stays current.
+# Only commits when a number actually moved, so most days this is a no-op.
+
+on:
+  schedule:
+    - cron: "23 6 * * *"   # daily, off the hour
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: burn-data
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build data.json from chain
+        run: python3 scripts/build_burn_data.py
+
+      - name: Commit if the numbers moved
+        run: |
+          git config user.name  "burn-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet -- burn/data.json; then
+            echo "No change in burn/data.json"
+            exit 0
+          fi
+          git add burn/data.json
+          git commit -m "burn: refresh RSR burn figures"
+          git push

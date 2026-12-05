@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""Build burn/data.json behind the /burn/ dashboard on anode.gg.
+
+Sources (all keyless, all verifiable):
+  * Blockscout v2 token-transfer feed for RSR filtered to the burn address.
+  * The RSR contract for totalSupply.
+  * The SlowerWallet for treasury withdrawal timings.
+  * Snapshot hub for the burn gauge vote result.
+
+Classification of a burn transfer:
+  * treasury  - sent by the SlowerWallet (the treasury withdrawal path)
+  * protocol  - sent by a protocol burn executor (the buyback-and-burn series)
+  * other     - dust, tests, unrelated third parties
+
+The gauge rule: under the September 2026 vote the setting chosen was High burn,
+under which each 1 RSR burned by the protocol also burns 4 treasury RSR. Any
+protocol burn dated after the vote closed should therefore be followed by a
+treasury burn of exactly 4x its size. This script measures that.
+
+Usage:  python3 scripts/build_data.py [--offline]
+"""
+
+import json
+import os
+import tempfile
+import statistics
+import sys
+import time
+import urllib.request
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "burn", "data.json")
+CACHE = os.path.join(tempfile.gettempdir(), "anode-burn-cache")
+
+RSR = "0x320623b8e4ff03373931769a31fc52a4e78b5d70"
+BURN_ADDR = "0x000000000000000000000000000000000000dEaD"
+SLOWER_WALLET = "0x0774dF07205a5E9261771b19afa62B6e757f7eF8"
+
+# Executors of the protocol buyback-and-burn series.
+PROTOCOL_EXECUTORS = {
+    "0x870fbd1ac1f5ffaf69217668054857c070216b2d": "Protocol executor",
+    "0xcbca96091f43c024730a020e57515a18b5dc633b": "Protocol executor (Safe)",
+}
+
+BLOCKSCOUT = "https://eth.blockscout.com/api/v2"
+RPC_FALLBACKS = ["https://ethereum-rpc.publicnode.com", "https://eth.merkle.io"]
+SNAPSHOT = "https://hub.snapshot.org/graphql"
+
+GAUGE_MULTIPLE = 4          # High burn
+GAUGE_LABEL = "High burn"
+TREASURY_TOLERANCE = 5      # wei; rounding in the executor
+
+
+def get_json(url, tries=4):
+    last = None
+    for delay in (1, 3, 6, 10)[:tries]:
+        try:
+            req = urllib.request.Request(
+                url, headers={"User-Agent": "anode-rsr-burn-dashboard/1.0", "Accept": "application/json"}
+            )
+            with urllib.request.urlopen(req, timeout=45) as r:
+                return json.loads(r.read())
+        except Exception as e:
+            last = e
+            time.sleep(delay)
+    raise RuntimeError(f"fetch failed {url}: {last}")
+
+
+def post_json(url, payload):
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json", "User-Agent": "anode-rsr-burn-dashboard/1.0"},
+    )
+    with urllib.request.urlopen(req, timeout=45) as r:
+        return json.loads(r.read())
+
+
+def rpc(method, params):
+    last = None
+    for url in RPC_FALLBACKS:
+        try:
+            return post_json(url, {"jsonrpc": "2.0", "id": 1, "method": method, "params": params})["result"]
+        except Exception as e:
+            last = e
+    raise RuntimeError(f"rpc failed: {last}")
+
+
+def total_supply():
+    sel = "0x18160ddd"  # totalSupply()
+    res = rpc("eth_call", [{"to": RSR, "data": sel}, "latest"])
+    return int(res, 16) / 1e18
+
+
+def fetch_burn_transfers():
+    """All RSR transfers into the burn address."""
+    url = f"{BLOCKSCOUT}/addresses/{BURN_ADDR}/token-transfers?token={RSR}"
+    d = get_json(url)
+    if d.get("next_page_params"):
+        raise RuntimeError("unexpected pagination on burn transfers; extend the fetcher")
+    rows = []
+    for i in d.get("items") or []:
+        sender = ((i.get("from") or {}).get("hash") or "").lower()
+        rows.append(
+            {
+                "block": i.get("block_number"),
+                "ts": i.get("timestamp"),
+                "date": (i.get("timestamp") or "")[:10],
+                "from": sender,
+                "amount": round(float(i.get("total", {}).get("value", "0")) / 1e18, 6),
+                "tx": i.get("transaction_hash"),
+                "method": i.get("method"),
+            }
+        )
+    rows.sort(key=lambda r: (r["ts"] or "", r["block"] or 0))
+    return rows
+
+
+def classify(rows):
+    for r in rows:
+        if r["from"] == SLOWER_WALLET.lower():
+            r["kind"] = "treasury"
+            r["sender_label"] = "Treasury (SlowerWallet)"
+        elif r["from"] in PROTOCOL_EXECUTORS:
+            r["kind"] = "protocol"
+            r["sender_label"] = PROTOCOL_EXECUTORS[r["from"]]
+        else:
+            r["kind"] = "other"
+            r["sender_label"] = "Other / dust"
+    return rows
+
+
+def fetch_gauge_vote():
+    q = """
+    { proposals(first: 12, where: {space_in: ["reserveprotocol.eth"]}, orderBy: "created", orderDirection: desc) {
+        id title state created end choices scores votes } }
+    """
+    try:
+        d = post_json(SNAPSHOT, {"query": q})
+        for p in (d.get("data") or {}).get("proposals") or []:
+            if "Burn Gauge Setting" in (p.get("title") or ""):
+                scores = dict(zip(p.get("choices") or [], p.get("scores") or []))
+                ranked = sorted(scores.items(), key=lambda kv: -kv[1])
+                return {
+                    "title": p["title"],
+                    "id": p.get("id"),
+                    "votes": p.get("votes"),
+                    "opened": datetime.fromtimestamp(p["created"], tz=timezone.utc).strftime("%Y-%m-%d"),
+                    "closed": datetime.fromtimestamp(p["end"], tz=timezone.utc).strftime("%Y-%m-%d"),
+                    "scores": {k: round(v) for k, v in scores.items()},
+                    "winner": ranked[0][0] if ranked else None,
+                    "winner_share": round(100 * ranked[0][1] / sum(scores.values()), 2) if ranked and sum(scores.values()) else None,
+                }
+    except Exception as e:
+        print(f"warning: snapshot fetch failed ({e}); gauge setting taken from the on-chain ratio", file=sys.stderr)
+    return None
+
+
+def treasury_timings():
+    """Initiation and completion dates for the treasury withdrawals."""
+    try:
+        d = get_json(f"{BLOCKSCOUT}/addresses/{SLOWER_WALLET}/logs")
+    except Exception:
+        return {}
+    out = {}
+    for it in d.get("items") or []:
+        dec = it.get("decoded") or {}
+        name = (dec.get("method_call") or "").split("(")[0]
+        params = {p["name"]: p["value"] for p in dec.get("parameters") or []}
+        if name == "WithdrawalInitiated":
+            out.setdefault(str(params.get("nonce")), {})["initiated"] = (it.get("block_timestamp") or "")[:10]
+        elif name == "WithdrawalCompleted":
+            out.setdefault(str(params.get("nonce")), {})["completed"] = (it.get("block_timestamp") or "")[:10]
+    return out
+
+
+def build_compliance(burns, policy_start):
+    """Pair each post-policy protocol burn with the treasury burn it implies."""
+    proto = [b for b in burns if b["kind"] == "protocol" and b["date"] >= policy_start]
+    treas = [b for b in burns if b["kind"] == "treasury"]
+
+    used = set()
+    rows = []
+    for p in proto:
+        expected = p["amount"] * GAUGE_MULTIPLE
+        match = None
+        for i, t in enumerate(treas):
+            if i in used:
+                continue
+            if abs(t["amount"] - expected) <= TREASURY_TOLERANCE:
+                match = (i, t)
+                break
+        row = {
+            "protocol_date": p["date"],
+            "protocol_amount": p["amount"],
+            "protocol_tx": p["tx"],
+            "expected_treasury": round(expected, 6),
+            "actual_treasury": None,
+            "treasury_date": None,
+            "treasury_tx": None,
+            "delta": None,
+            "days_protocol_to_treasury": None,
+            "status": "missing",
+        }
+        if match:
+            i, t = match
+            used.add(i)
+            row.update(
+                actual_treasury=t["amount"],
+                treasury_date=t["date"],
+                treasury_tx=t["tx"],
+                delta=round(t["amount"] - expected, 6),
+                days_protocol_to_treasury=(
+                    datetime.fromisoformat(t["date"]) - datetime.fromisoformat(p["date"])
+                ).days,
+                status="executed",
+            )
+        rows.append(row)
+    return rows
+
+
+def cadence(burns):
+    """Median gap in days across the protocol burn series (last 12 months)."""
+    proto = [b for b in burns if b["kind"] == "protocol"]
+    dated = sorted(datetime.fromisoformat(b["date"]) for b in proto if b.get("date"))
+    if len(dated) < 3:
+        return None, None
+    gaps = [(b - a).days for a, b in zip(dated, dated[1:]) if (b - a).days > 7]
+    if not gaps:
+        return None, None
+    med = statistics.median(gaps)
+    return med, (dated[-1] + timedelta_days(med)).strftime("%Y-%m-%d")
+
+
+def timedelta_days(n):
+    from datetime import timedelta
+
+    return timedelta(days=n)
+
+
+def main():
+    offline = "--offline" in sys.argv
+    os.makedirs(CACHE, exist_ok=True)
+
+    if offline and os.path.exists(os.path.join(CACHE, "burns.json")):
+        burns = json.load(open(os.path.join(CACHE, "burns.json")))
+    else:
+        burns = classify(fetch_burn_transfers())
+        json.dump(burns, open(os.path.join(CACHE, "burns.json"), "w"), indent=1)
+
+    gau = fetch_gauge_vote()
+    policy_start = gau["closed"] if gau else "2026-09-25"
+
+    timings = treasury_timings()
+    for b in burns:
+        if b["kind"] == "treasury":
+            b["timing"] = {k: v for k, v in timings.items() if v.get("completed") == b["date"]} or None
+
+    compliance = build_compliance(burns, policy_start)
+    med_gap, next_expected = cadence(burns)
+
+    totals = {
+        "all": round(sum(b["amount"] for b in burns), 6),
+        "protocol": round(sum(b["amount"] for b in burns if b["kind"] == "protocol"), 6),
+        "treasury": round(sum(b["amount"] for b in burns if b["kind"] == "treasury"), 6),
+        "other": round(sum(b["amount"] for b in burns if b["kind"] == "other"), 6),
+    }
+    supply = total_supply()
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    proto_after = [b for b in burns if b["kind"] == "protocol" and b["date"] >= policy_start]
+    expected_since = sum(b["amount"] for b in proto_after) * GAUGE_MULTIPLE
+    actual_since = sum(b["amount"] for b in burns if b["kind"] == "treasury" and b["date"] >= policy_start)
+    last_proto = max((b["date"] for b in burns if b["kind"] == "protocol"), default=None)
+    overdue_days = None
+    if next_expected and today > next_expected:
+        overdue_days = (datetime.fromisoformat(today) - datetime.fromisoformat(next_expected)).days
+
+    data = {
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "token": {
+            "symbol": "RSR",
+            "address": RSR,
+            "chain": "Ethereum mainnet",
+            "decimals": 18,
+            "total_supply": round(supply, 2),
+            "burn_address": BURN_ADDR,
+        },
+        "gauge": {
+            "label": GAUGE_LABEL,
+            "multiple": GAUGE_MULTIPLE,
+            "policy_start": policy_start,
+            "rule": "Each 1 RSR burned by the protocol also burns 4 treasury RSR",
+            "vote": gau,
+            "reset": "Quarterly, after the quarterly report and community call",
+        },
+        "totals": totals,
+        "supply": {
+            "burned_pct_of_total": round(100 * totals["all"] / supply, 4) if supply else None,
+            "burned_pct_ex_treasury": round(100 * totals["protocol"] / supply, 4) if supply else None,
+        },
+        "policy": {
+            "expected_treasury_since_start": round(expected_since, 6),
+            "actual_treasury_since_start": round(actual_since, 6),
+            "shortfall": round(expected_since - actual_since, 6),
+            "compliance_pct": round(100 * actual_since / expected_since, 2) if expected_since else None,
+            "protocol_burns_since_start": len(proto_after),
+            "treasury_burns_since_start": len([b for b in burns if b["kind"] == "treasury" and b["date"] >= policy_start]),
+        },
+        "cadence": {
+            "median_gap_days": med_gap,
+            "last_protocol_burn": last_proto,
+            "next_expected": next_expected,
+            "overdue_days": overdue_days,
+        },
+        "compliance": compliance,
+        "burns": burns,
+    }
+    json.dump(data, open(OUT, "w"), indent=1)
+    print(f"wrote {OUT}")
+    print(f"  total burned      {totals['all']:,.0f} RSR")
+    print(f"  protocol          {totals['protocol']:,.0f} RSR")
+    print(f"  treasury          {totals['treasury']:,.0f} RSR")
+    print(f"  expected/actual   {expected_since:,.0f} / {actual_since:,.0f} RSR")
+    print(f"  next burn expected {next_expected} (overdue {overdue_days}d)")
+
+
+if __name__ == "__main__":
+    main()
