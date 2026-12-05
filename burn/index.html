@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Every RSR burn on Ethereum mainnet, classified by sender, checked against the Reserve burn gauge rule and measured for punctuality. Built by Anode Research."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#0a0d0c" />
+    <link rel="canonical" href="https://www.anode.gg/burn/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/json" href="/burn/data.json" title="Burn data" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Anode" />
+    <meta property="og:url" content="https://www.anode.gg/burn/" />
+    <meta property="og:title" content="RSR burn dashboard | Anode" />
+    <meta
+      property="og:description"
+      content="Every RSR burn on Ethereum mainnet, checked against the burn gauge rule and measured for punctuality."
+    />
+    <meta property="og:image" content="https://www.anode.gg/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RSR burn dashboard | Anode" />
+    <meta
+      name="twitter:description"
+      content="Every RSR burn on Ethereum mainnet, checked against the burn gauge rule and measured for punctuality."
+    />
+    <meta name="twitter:image" content="https://www.anode.gg/og-image.png" />
+    <title>RSR burn dashboard | Anode</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://www.anode.gg/burn/#webpage",
+            "url": "https://www.anode.gg/burn/",
+            "name": "RSR burn dashboard | Anode",
+            "description": "Every RSR burn on Ethereum mainnet, classified by sender, checked against the Reserve burn gauge rule and measured for punctuality.",
+            "isPartOf": { "@id": "https://www.anode.gg/#website" },
+            "about": { "@id": "https://www.anode.gg/#organization" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Anode", "item": "https://www.anode.gg/" },
+              { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.anode.gg/tools/" },
+              { "@type": "ListItem", "position": 3, "name": "RSR burn", "item": "https://www.anode.gg/burn/" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/pages.css" />
+    <link rel="stylesheet" href="/burn/burn.css" />
+  </head>
+  <body class="page-body">
+    <div class="site-shell">
+      <!-- partial:header -->
+      <header class="site-header">
+        <a class="wordmark" href="/" aria-label="Anode home">
+          <span class="wordmark-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="wordmark-name">ANODE</span><span class="wordmark-sub">RESEARCH</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="/practice/">Practice</a>
+          <a href="/research/">Research</a>
+          <a href="/tools/" aria-current="page">Tools</a>
+          <a href="/digests/">Digests</a>
+          <a href="/about/">About</a>
+        </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <a class="header-cta" href="mailto:hello@anode.gg">
+          <span>Start a conversation</span>
+          <span class="arrow">↗</span>
+        </a>
+      </header>
+      <!-- /partial:header -->
+      <main>
+        <section class="page-hero" aria-labelledby="page-title">
+          <div class="page-hero-inner">
+            <p class="page-kicker">Tools / Reserve Protocol</p>
+            <h1 id="page-title">The RSR burn,<br /><em>audited.</em></h1>
+            <p class="page-deck">
+              Every RSR ever sent to the burn address, classified by who sent it, checked against
+              the burn gauge rule holders ratified in September 2026, and measured for punctuality.
+              Burns are an accounting claim until they are a transaction.
+            </p>
+            <div class="page-meta">
+              <span>Ethereum mainnet</span>
+              <span>Regenerated daily</span>
+            </div>
+            <div class="burn-meta-line">
+              <span>Generated <span id="burn-generated">—</span></span>
+              <span id="burn-supply">—</span>
+              <span id="burn-loading">Loading…</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-content burn-page-content" aria-label="Burn overview">
+          <div class="page-content-inner">
+            <div class="burn-kpis" id="burn-kpis"></div>
+            <div class="burn-verdict" id="burn-verdict"></div>
+
+            <div class="burn-section" id="burn-cumulative">
+              <div class="burn-sec-head">
+                <div class="burn-eyebrow">Cumulative</div>
+                <h2 class="burn-sec-title">How the burn has accumulated</h2>
+                <p class="burn-sec-note">
+                  Running total of RSR transferred into the burn address. The acid line is RSR bought
+                  on the market and burned; the orange line is treasury RSR burned under the gauge,
+                  which only begins after the setting was ratified.
+                </p>
+              </div>
+              <div class="burn-chart-card">
+                <div class="burn-legend">
+                  <span class="burn-legend-item"><span class="burn-swatch acid"></span>Protocol buyback</span>
+                  <span class="burn-legend-item"><span class="burn-swatch orange"></span>Treasury (gauge)</span>
+                  <span class="burn-legend-item"><span class="burn-swatch blue"></span>Gauge ratified</span>
+                </div>
+                <div id="burn-chart-cumulative" aria-label="Cumulative RSR burned over time"></div>
+              </div>
+            </div>
+
+            <div class="burn-section" id="burn-monthly">
+              <div class="burn-sec-head">
+                <div class="burn-eyebrow">Cadence</div>
+                <h2 class="burn-sec-title">Burn by month</h2>
+                <p class="burn-sec-note">
+                  The protocol series has run roughly monthly. Treasury burns only appear once a
+                  protocol burn exists, and land after the wallet's 28 day timelock.
+                </p>
+              </div>
+              <div class="burn-chart-card">
+                <div class="burn-legend">
+                  <span class="burn-legend-item"><span class="burn-swatch acid"></span>Protocol buyback</span>
+                  <span class="burn-legend-item"><span class="burn-swatch orange"></span>Treasury (gauge)</span>
+                </div>
+                <div id="burn-chart-monthly" aria-label="RSR burned per month"></div>
+              </div>
+            </div>
+
+            <div class="burn-section" id="burn-schedule">
+              <div class="burn-sec-head">
+                <div class="burn-eyebrow">Gauge compliance</div>
+                <h2 class="burn-sec-title">Was the multiple applied?</h2>
+                <p class="burn-sec-note" id="burn-compliance-note"></p>
+              </div>
+              <div class="burn-table-wrap">
+                <table class="burn-table">
+                  <thead>
+                    <tr>
+                      <th>Protocol burn</th>
+                      <th class="num">Protocol RSR</th>
+                      <th class="num">Treasury owed (4x)</th>
+                      <th class="num">Treasury burned</th>
+                      <th class="num">Lag</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="burn-compliance-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="burn-section" id="burn-ledger">
+              <div class="burn-sec-head">
+                <div class="burn-eyebrow">Ledger</div>
+                <h2 class="burn-sec-title">Every burn transfer</h2>
+                <p class="burn-sec-note" id="burn-ledger-count"></p>
+              </div>
+              <div class="burn-table-wrap">
+                <table class="burn-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Kind</th>
+                      <th class="num">RSR</th>
+                      <th>Sender</th>
+                      <th>Transaction</th>
+                    </tr>
+                  </thead>
+                  <tbody id="burn-ledger-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="burn-section" id="burn-method">
+              <div class="burn-sec-head">
+                <div class="burn-eyebrow">Method and limits</div>
+                <h2 class="burn-sec-title">What this does and does not prove</h2>
+              </div>
+              <div class="burn-notes">
+                <div class="burn-note">
+                  <h3>A transfer, not a burn call</h3>
+                  <p>
+                    RSR is not destroyed through a burn function. It is transferred to
+                    <code>0x…dEaD</code>, which is unrecoverable, so supply leaves circulation while
+                    <code>totalSupply()</code> still reports roughly 100B. The headline is share of
+                    total supply sent to the dead address, not a supply decrease.
+                  </p>
+                </div>
+                <div class="burn-note">
+                  <h3>How burns are classified</h3>
+                  <p>
+                    Treasury burns are transfers from the SlowerWallet. Protocol burns are transfers
+                    from the executor addresses that run the buyback series. The classification is not
+                    taken on trust: the treasury burns equal exactly four times the protocol burns
+                    that followed the gauge vote, which is the arithmetic High burn prescribes.
+                  </p>
+                </div>
+                <div class="burn-note">
+                  <h3>What punctuality means</h3>
+                  <p>
+                    The treasury wallet enforces a 28 day timelock between initiating a withdrawal and
+                    completing it, so 28 days is the floor, not the target. Lag is measured from the
+                    protocol burn to the treasury burn that settles it.
+                  </p>
+                </div>
+                <div class="burn-note">
+                  <h3>Scope</h3>
+                  <p>
+                    Ethereum mainnet only. Transfers under 1,000 RSR are kept in the totals but left
+                    out of the charts so dust does not distort the shape. This is a reading of public
+                    chain data, not an audit.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- partial:footer -->
+      <footer class="site-footer">
+        <div class="footer-mark"><span class="wordmark-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>ANODE</span></div>
+        <p>Decision systems, incentive design &amp; coordination research.</p>
+        <div class="footer-links"><a href="/practice/">Practice</a><a href="/research/">Research</a><a href="/tools/">Tools</a><a href="/digests/">Digests</a><a href="/about/">About</a><a href="mailto:hello@anode.gg">Email</a><a href="/privacy/">Privacy</a></div>
+      </footer>
+      <script src="/nav.js" defer></script>
+      <!-- /partial:footer -->
+    </div>
+    <script src="/nav.js" defer></script>
+    <script src="/burn/burn.js" defer></script>
+  </body>
+</html>

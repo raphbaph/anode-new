@@ -1,0 +1,218 @@
+/*
+ * RSR Burn Dashboard — page styles.
+ *
+ * Loaded after /styles.css and /pages.css. Every rule is namespaced .burn-* so
+ * nothing here collides with the shared site styles or the stamped header.
+ *
+ * Context: .page-body is paper (light) with ink text, while .page-hero is dark.
+ * House contrast rule: acid is for dark backgrounds only, and on paper the text
+ * is ink with orange for accents. So the instrument blocks here (KPI cards,
+ * verdict, charts) are deliberately dark ink cards sitting on the paper page,
+ * and the tabular sections stay on paper in ink.
+ */
+
+/* --------------------------------------------------------------- KPI grid */
+
+.burn-kpis {
+  background: var(--line-dark);
+  border: 1px solid var(--line-dark);
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 26px;
+}
+
+.burn-kpi { background: var(--ink); color: var(--paper); padding: 24px 22px 26px; }
+
+.burn-kpi-label {
+  color: var(--paper-dim);
+  font: 9px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.burn-kpi-value {
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 33px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 12px 0 6px;
+}
+
+.burn-kpi-value.acid { color: var(--acid); }
+.burn-kpi-value.orange { color: var(--orange); }
+.burn-kpi-note { color: var(--paper-dim); font-size: 12px; line-height: 1.4; }
+
+/* ---------------------------------------------------------------- verdict */
+
+.burn-verdict {
+  background: var(--ink-soft);
+  border: 1px solid var(--ink-soft);
+  border-left: 3px solid var(--acid);
+  color: var(--paper);
+  margin: 0 0 12px;
+  padding: 26px 28px;
+}
+
+.burn-verdict h2 {
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+}
+
+.burn-verdict p { color: var(--paper-dim); font-size: 15px; margin: 0 0 11px; }
+.burn-verdict p:last-child { margin-bottom: 0; }
+.burn-verdict b { color: var(--paper); font-weight: 600; }
+
+/* --------------------------------------------------------------- sections */
+
+.burn-section { margin-top: 56px; }
+.burn-sec-head { margin-bottom: 24px; }
+
+.burn-eyebrow {
+  color: var(--ink);
+  font: 9px var(--mono);
+  letter-spacing: 0.16em;
+  margin-bottom: 11px;
+  opacity: 0.55;
+  text-transform: uppercase;
+}
+
+.burn-sec-title {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0 0 9px;
+}
+
+.burn-sec-note { color: var(--ink); font-size: 14px; margin: 0; max-width: 70ch; opacity: 0.72; }
+
+/* ----------------------------------------------------------------- charts */
+
+.burn-chart-card {
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--paper);
+  padding: 24px 20px 14px;
+}
+
+.burn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  font: 10px var(--mono);
+  gap: 22px;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.burn-legend-item { align-items: center; color: var(--paper-dim); display: flex; gap: 8px; }
+.burn-swatch { display: inline-block; height: 9px; width: 9px; }
+.burn-swatch.acid { background: var(--acid); }
+.burn-swatch.orange { background: var(--orange); }
+.burn-swatch.blue { background: var(--blue); }
+
+svg.burn-chart { display: block; height: auto; overflow: visible; width: 100%; }
+svg.burn-chart text { fill: var(--paper-dim); font-family: var(--mono); font-size: 9px; letter-spacing: 0.06em; }
+svg.burn-chart .burn-grid { stroke: rgba(242, 240, 232, 0.09); stroke-width: 1; }
+svg.burn-chart .burn-axis { stroke: rgba(242, 240, 232, 0.28); stroke-width: 1; }
+
+/* ----------------------------------------------------------------- tables */
+
+.burn-table-wrap { overflow-x: auto; }
+
+.burn-table { border-collapse: collapse; color: var(--ink); font-size: 13px; width: 100%; }
+
+.burn-table th {
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--ink);
+  font: 9px var(--mono);
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  padding: 0 12px 12px 0;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.burn-table td {
+  border-bottom: 1px solid rgba(10, 13, 12, 0.12);
+  padding: 13px 12px 13px 0;
+  vertical-align: top;
+}
+
+.burn-table tr:last-child td { border-bottom: none; }
+.burn-table .num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+
+.burn-mono { font-family: var(--mono); font-size: 12px; }
+.burn-sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; opacity: 0.6; }
+
+.burn-pill {
+  border-radius: 2px;
+  display: inline-block;
+  font: 9px var(--mono);
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.burn-pill.ok { background: var(--acid); color: var(--ink); }
+.burn-pill.late { background: var(--orange); color: var(--ink); }
+.burn-pill.missing { background: var(--blue); color: var(--ink); }
+
+.burn-tx {
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.burn-tx:hover { border-color: var(--orange); color: var(--orange); }
+
+/* ------------------------------------------------------------------ notes */
+
+.burn-notes { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.burn-note { border-top: 1px solid var(--line-dark); padding-top: 16px; }
+
+.burn-note h3 {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0 0 9px;
+  text-transform: uppercase;
+}
+
+.burn-note p { color: var(--ink); font-size: 14px; margin: 0; opacity: 0.72; }
+.burn-note code { color: var(--ink); font-family: var(--mono); font-size: 12px; }
+
+.burn-loading { color: var(--paper-dim); font-family: var(--mono); font-size: 13px; }
+
+.burn-meta-line {
+  color: var(--paper-dim);
+  display: flex;
+  flex-wrap: wrap;
+  font: 10px var(--mono);
+  gap: 24px;
+  letter-spacing: 0.1em;
+  margin-top: 22px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .burn-kpis { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .burn-kpis { grid-template-columns: 1fr; }
+  .burn-kpi-value { font-size: 26px; }
+  .burn-verdict { padding: 20px; }
+  .burn-section { margin-top: 40px; }
+}

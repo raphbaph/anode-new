@@ -36,6 +36,7 @@ SECTIONS = (
     ("/research/", "/research/"),
     ("/tools/", "/tools/"),
     ("/simulators/", "/tools/"),
+    ("/burn/", "/tools/"),
     ("/digests/", "/digests/"),
     ("/about/", "/about/"),
 )

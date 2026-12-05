@@ -1,0 +1,403 @@
+{
+ "generated_at": "2026-12-05 15:21 UTC",
+ "token": {
+  "symbol": "RSR",
+  "address": "0x320623b8e4ff03373931769a31fc52a4e78b5d70",
+  "chain": "Ethereum mainnet",
+  "decimals": 18,
+  "total_supply": 100000000000.0,
+  "burn_address": "0x000000000000000000000000000000000000dEaD"
+ },
+ "gauge": {
+  "label": "High burn",
+  "multiple": 4,
+  "policy_start": "2026-09-25",
+  "rule": "Each 1 RSR burned by the protocol also burns 4 treasury RSR",
+  "vote": {
+   "title": "RSR Burn Gauge Setting \u2014 September 2026",
+   "id": "0x7de9ee3b7b1163de64a843ade2fd79bb90110fd8c7e43e830b416dfd3a622b13",
+   "votes": 69,
+   "opened": "2026-09-18",
+   "closed": "2026-09-25",
+   "scores": {
+    "High burn": 1001768022,
+    "Low burn": 2554657,
+    "Sustain": 140654841,
+    "Low growth": 4785523,
+    "High growth": 11440583
+   },
+   "winner": "High burn",
+   "winner_share": 86.27
+  },
+  "reset": "Quarterly, after the quarterly report and community call"
+ },
+ "totals": {
+  "all": 233283909.882756,
+  "protocol": 146360573.393555,
+  "treasury": 86917084.0244,
+  "other": 6252.464801
+ },
+ "supply": {
+  "burned_pct_of_total": 0.2333,
+  "burned_pct_ex_treasury": 0.1464
+ },
+ "policy": {
+  "expected_treasury_since_start": 86917084.633568,
+  "actual_treasury_since_start": 86917084.0244,
+  "shortfall": 0.609168,
+  "compliance_pct": 100.0,
+  "protocol_burns_since_start": 2,
+  "treasury_burns_since_start": 2
+ },
+ "cadence": {
+  "median_gap_days": 31,
+  "last_protocol_burn": "2026-10-30",
+  "next_expected": "2026-11-30",
+  "overdue_days": 5
+ },
+ "compliance": [
+  {
+   "protocol_date": "2026-09-27",
+   "protocol_amount": 11382207.75612,
+   "protocol_tx": "0x1eb7f5682b66b2d58da520a47b42e166f36b57c31c4b92d89942845298d132fd",
+   "expected_treasury": 45528831.02448,
+   "actual_treasury": 45528831.0244,
+   "treasury_date": "2026-12-03",
+   "treasury_tx": "0x1d2d2291dd3a33ee20ff4f7a70713f753b080770ff4527eca3a4d0f1f76ba34e",
+   "delta": -8e-05,
+   "days_protocol_to_treasury": 67,
+   "status": "executed"
+  },
+  {
+   "protocol_date": "2026-10-30",
+   "protocol_amount": 10347063.402272,
+   "protocol_tx": "0xbb05cf5b6ac7973507e5d5c3be46cd6aa002a58da0bd3aab87513d07f55de2a0",
+   "expected_treasury": 41388253.609088,
+   "actual_treasury": 41388253.0,
+   "treasury_date": "2026-12-03",
+   "treasury_tx": "0xa15e968b4f9767499d1b7667e879ab44b91952f2ff415a87efcec6c9ea21b9b8",
+   "delta": -0.609088,
+   "days_protocol_to_treasury": 34,
+   "status": "executed"
+  }
+ ],
+ "burns": [
+  {
+   "block": 19529359,
+   "ts": "2024-03-28T01:31:23.000000Z",
+   "date": "2024-03-28",
+   "from": "0x76e94c8cfe411e652369a7983222334f481b81c9",
+   "amount": 0.000322,
+   "tx": "0x4fe713de6db3c4112eed546d5b69dfdb2beaa26dd0708c46fdf0b67d179bd680",
+   "method": "transfer",
+   "kind": "other",
+   "sender_label": "Other / dust"
+  },
+  {
+   "block": 21519834,
+   "ts": "2024-12-31T03:41:11.000000Z",
+   "date": "2024-12-31",
+   "from": "0x6536c877e6d6c6d2fd8e4d6b422fa5dea5c51c40",
+   "amount": 0.50476,
+   "tx": "0x20c1d360ce144a4c0723a461dce18dc8c0b5ec368fb027c9990dee79a20b19a7",
+   "method": "transfer",
+   "kind": "other",
+   "sender_label": "Other / dust"
+  },
+  {
+   "block": 22524745,
+   "ts": "2025-05-20T14:32:47.000000Z",
+   "date": "2025-05-20",
+   "from": "0x03d03a026e71979be3b08d44b01eae4c5ff9da99",
+   "amount": 1.0,
+   "tx": "0x1ca901ef7ad5de541fd39a5441052c04c02deb80ae5a575b7a4de95c6a554075",
+   "method": "transfer",
+   "kind": "other",
+   "sender_label": "Other / dust"
+  },
+  {
+   "block": 22746590,
+   "ts": "2025-06-20T15:30:23.000000Z",
+   "date": "2025-06-20",
+   "from": "0xcbca96091f43c024730a020e57515a18b5dc633b",
+   "amount": 3746598.065492,
+   "tx": "0xbacde66c50c4cd218ab08a5375322eafb4a6a515d1776cdfd2c770416f1c589a",
+   "method": "execTransaction",
+   "kind": "protocol",
+   "sender_label": "Protocol executor (Safe)"
+  },
+  {
+   "block": 22997157,
+   "ts": "2025-07-25T15:49:23.000000Z",
+   "date": "2025-07-25",
+   "from": "0xcbca96091f43c024730a020e57515a18b5dc633b",
+   "amount": 527802.376728,
+   "tx": "0xc171d089bcca1e655b306d3815775f941caa1046b1bc4279fffdf37c0b56fd97",
+   "method": "execTransaction",
+   "kind": "protocol",
+   "sender_label": "Protocol executor (Safe)"
+  },
+  {
+   "block": 23060189,
+   "ts": "2025-08-03T11:18:11.000000Z",
+   "date": "2025-08-03",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 2734622.532683,
+   "tx": "0xa82cbe4ff464a6ec2a81ef7cf5a36d7149f9b748377b187f27374875b8b8c062",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 23197627,
+   "ts": "2025-08-22T15:50:47.000000Z",
+   "date": "2025-08-22",
+   "from": "0xcbca96091f43c024730a020e57515a18b5dc633b",
+   "amount": 1182788.746409,
+   "tx": "0x679304b860f9b7f0f8874e8b2cd98b28b315c06e7fe4df76a42c995a22c226d2",
+   "method": "execTransaction",
+   "kind": "protocol",
+   "sender_label": "Protocol executor (Safe)"
+  },
+  {
+   "block": 23366712,
+   "ts": "2025-09-15T06:33:23.000000Z",
+   "date": "2025-09-15",
+   "from": "0x95d30549f608c59a745c3d838fc54a23d7ce3ae7",
+   "amount": 0.0,
+   "tx": "0x1f7fb972d89a7575703073c7c8f8fb25c1bb4b3e8a6bf12c7efbcffd04a36623",
+   "method": "transfer",
+   "kind": "other",
+   "sender_label": "Other / dust"
+  },
+  {
+   "block": 23440593,
+   "ts": "2025-09-25T14:16:47.000000Z",
+   "date": "2025-09-25",
+   "from": "0xcbca96091f43c024730a020e57515a18b5dc633b",
+   "amount": 1965638.25319,
+   "tx": "0x29ceb26b1a012aca833b7c1620d2895ce99bf02319ae54d6d52b096e2444988c",
+   "method": "execTransaction",
+   "kind": "protocol",
+   "sender_label": "Protocol executor (Safe)"
+  },
+  {
+   "block": 23627122,
+   "ts": "2025-10-21T16:27:23.000000Z",
+   "date": "2025-10-21",
+   "from": "0xcbca96091f43c024730a020e57515a18b5dc633b",
+   "amount": 2975477.603072,
+   "tx": "0x95012def19b427e5bad486151c4541100a50991c05fa906b96d58c9291c08cc7",
+   "method": "execTransaction",
+   "kind": "protocol",
+   "sender_label": "Protocol executor (Safe)"
+  },
+  {
+   "block": 23918063,
+   "ts": "2025-12-01T10:33:35.000000Z",
+   "date": "2025-12-01",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 4744732.597442,
+   "tx": "0x945a9d5b9baba1e47afa7a9547087a32011add715fe7f792230bae8034961809",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 24061428,
+   "ts": "2025-12-21T13:57:59.000000Z",
+   "date": "2025-12-21",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 9829776.272903,
+   "tx": "0xa20af14faac1567097901c31a10f934f9ca2b25d732b3b3405592ded9b9c8240",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 24297657,
+   "ts": "2026-01-23T13:02:35.000000Z",
+   "date": "2026-01-23",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 3903976.298799,
+   "tx": "0xbdd3da5da35decd6233b650a44c59d979a7657545a3ca5aef8991e3dd4bdbd7b",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 24497934,
+   "ts": "2026-02-20T12:02:23.000000Z",
+   "date": "2026-02-20",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 12674832.376877,
+   "tx": "0xd66c0727b3909446c6e4f95f85a324c68f85bb4a3ed3d4520cddf3a73c83d1b5",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 24719648,
+   "ts": "2026-03-23T10:33:11.000000Z",
+   "date": "2026-03-23",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 16096853.92547,
+   "tx": "0x142f44031c5b9a6cf08561e638d12d99b01c028fd27254143aa5d1cb79ac5b32",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 24942329,
+   "ts": "2026-04-23T11:24:47.000000Z",
+   "date": "2026-04-23",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 14398322.061862,
+   "tx": "0x38f7de2ffa967564333e2af34abbd156dffe55641ea27488c8eb04a92c63c274",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 25138238,
+   "ts": "2026-05-20T18:27:23.000000Z",
+   "date": "2026-05-20",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 9493217.468536,
+   "tx": "0xc868323cdf5dca2a15a50c4256b62859eeb35ecaa8f420089bb497e62b70117e",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 25394002,
+   "ts": "2026-06-25T10:20:23.000000Z",
+   "date": "2026-06-25",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 14346755.956295,
+   "tx": "0xedd0e9d2025127c04101c3a3e5c250c657c1b386a96b091a92e24843e8912c4d",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 25409912,
+   "ts": "2026-06-27T15:35:59.000000Z",
+   "date": "2026-06-27",
+   "from": "0xa89a1278ac85367f38bdf6746658ce2b9875526e",
+   "amount": 2761.854916,
+   "tx": "0xec43788461a6a3d4690951d5f68bed67baa1e9e6f5766c66f9b32b7113647afb",
+   "method": "transfer",
+   "kind": "other",
+   "sender_label": "Other / dust"
+  },
+  {
+   "block": 25623750,
+   "ts": "2026-07-27T11:09:23.000000Z",
+   "date": "2026-07-27",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 9696236.466256,
+   "tx": "0x0cb1cd18d3da9e897f80d68683d80534f7378a5814cef53a586dc76123821ae3",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 25833535,
+   "ts": "2026-08-25T16:54:23.000000Z",
+   "date": "2026-08-25",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 16313671.233149,
+   "tx": "0x80fd678536ab2043d93f10dba08ec029d56b4eac08dbf302543a94d99f0b67c6",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 25920765,
+   "ts": "2026-09-06T20:41:47.000000Z",
+   "date": "2026-09-06",
+   "from": "0x51b37af4ecc0e651cfe9d9de3bbdb65c53b4a2a3",
+   "amount": 3435.911176,
+   "tx": "0xae5c3f9e21b3306a22dcb63f5fd08b3ca40dd48acb7d20a9eae56c6e0691f463",
+   "method": "transferFrom",
+   "kind": "other",
+   "sender_label": "Other / dust"
+  },
+  {
+   "block": 26069025,
+   "ts": "2026-09-27T13:14:59.000000Z",
+   "date": "2026-09-27",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 11382207.75612,
+   "tx": "0x1eb7f5682b66b2d58da520a47b42e166f36b57c31c4b92d89942845298d132fd",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 26249832,
+   "ts": "2026-10-22T18:04:35.000000Z",
+   "date": "2026-10-22",
+   "from": "0xd4627ecb405b64448ee6b07dcf860bf55590c83d",
+   "amount": 53.193627,
+   "tx": "0x3f48cbac096e1a4a17c6216e4ed924310ffefa3b1decb0fc516129174bafee6b",
+   "method": "transfer",
+   "kind": "other",
+   "sender_label": "Other / dust"
+  },
+  {
+   "block": 26306196,
+   "ts": "2026-10-30T14:33:47.000000Z",
+   "date": "2026-10-30",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 10347063.402272,
+   "tx": "0xbb05cf5b6ac7973507e5d5c3be46cd6aa002a58da0bd3aab87513d07f55de2a0",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 26546009,
+   "ts": "2026-12-03T00:25:35.000000Z",
+   "date": "2026-12-03",
+   "from": "0x0774df07205a5e9261771b19afa62b6e757f7ef8",
+   "amount": 45528831.0244,
+   "tx": "0x1d2d2291dd3a33ee20ff4f7a70713f753b080770ff4527eca3a4d0f1f76ba34e",
+   "method": "completeWithdrawal",
+   "kind": "treasury",
+   "sender_label": "Treasury (SlowerWallet)",
+   "timing": {
+    "72": {
+     "completed": "2026-12-03",
+     "initiated": "2026-10-04"
+    },
+    "73": {
+     "completed": "2026-12-03",
+     "initiated": "2026-10-30"
+    }
+   }
+  },
+  {
+   "block": 26546009,
+   "ts": "2026-12-03T00:25:35.000000Z",
+   "date": "2026-12-03",
+   "from": "0x0774df07205a5e9261771b19afa62b6e757f7ef8",
+   "amount": 41388253.0,
+   "tx": "0xa15e968b4f9767499d1b7667e879ab44b91952f2ff415a87efcec6c9ea21b9b8",
+   "method": "completeWithdrawal",
+   "kind": "treasury",
+   "sender_label": "Treasury (SlowerWallet)",
+   "timing": {
+    "72": {
+     "completed": "2026-12-03",
+     "initiated": "2026-10-04"
+    },
+    "73": {
+     "completed": "2026-12-03",
+     "initiated": "2026-10-30"
+    }
+   }
+  }
+ ]
+}
