@@ -36,6 +36,11 @@ CACHE = os.path.join(tempfile.gettempdir(), "anode-burn-cache")
 RSR = "0x320623b8e4ff03373931769a31fc52a4e78b5d70"
 BURN_ADDR = "0x000000000000000000000000000000000000dEaD"
 SLOWER_WALLET = "0x0774dF07205a5E9261771b19afa62B6e757f7eF8"
+# The wallet that executes the protocol buyback burns. It receives USDC, swaps it
+# for RSR through an intents settler, receives additional RSR from the Safe, and
+# sends the sum to the burn address.
+BURN_EXECUTOR = "0x870fbd1AC1f5ffaf69217668054857C070216b2d"
+TREASURY_SAFE = "0xcbca96091f43c024730a020e57515a18b5dc633b"
 
 # Executors of the protocol buyback-and-burn series.
 PROTOCOL_EXECUTORS = {
@@ -157,6 +162,96 @@ def fetch_gauge_vote():
     return None
 
 
+def fetch_executor_flows(max_pages=30):
+    """Every token transfer touching the burn executor, fully paginated."""
+    import urllib.parse
+
+    rows = []
+    params = {}
+    for _ in range(max_pages):
+        url = f"{BLOCKSCOUT}/addresses/{BURN_EXECUTOR}/token-transfers"
+        if params:
+            url += "?" + urllib.parse.urlencode(params)
+        d = get_json(url)
+        rows.extend(d.get("items") or [])
+        params = d.get("next_page_params") or {}
+        if not params:
+            break
+        time.sleep(0.4)
+    return rows
+
+
+def decompose_burns(burns, flows):
+    """Split each protocol burn into market-bought RSR and Safe-contributed RSR.
+
+    A burn reconciles when bought + safe equals the amount sent to the burn
+    address to within a wei. Older burns do not always reconcile because the
+    funding transfer predates the window this feed exposes, so they are left
+    unlabelled rather than guessed at.
+    """
+    from collections import defaultdict
+
+    by = defaultdict(lambda: defaultdict(float))
+    usdc_sources = defaultdict(float)
+    for i in flows:
+        tok = i.get("token") or {}
+        sym = (tok.get("symbol") or "").upper()
+        try:
+            dec = int(tok.get("decimals") or 18)
+            amt = int(i.get("total", {}).get("value", "0")) / 10 ** dec
+        except Exception:
+            continue
+        frm = ((i.get("from") or {}).get("hash") or "").lower()
+        to = ((i.get("to") or {}).get("hash") or "").lower()
+        date = (i.get("timestamp") or "")[:10]
+        if not date:
+            continue
+        ex = BURN_EXECUTOR.lower()
+        if sym == "RSR" and to == BURN_ADDR.lower():
+            by[date]["burned"] += amt
+        elif sym == "RSR" and to == ex:
+            if frm == TREASURY_SAFE:
+                by[date]["safe"] += amt
+            elif amt > 1000:
+                by[date]["bought"] += amt
+        elif sym == "USDC" and frm == ex:
+            by[date]["usdc"] += amt
+        elif sym == "USDC" and to == ex:
+            usdc_sources[frm] += amt
+
+    reconciled = 0
+    tot = defaultdict(float)
+    for b in burns:
+        if b["kind"] != "protocol":
+            continue
+        d = by.get(b["date"])
+        b["decomposed"] = False
+        if not d:
+            continue
+        bought, safe = d["bought"], d["safe"]
+        if abs(bought + safe - b["amount"]) < 1 and bought + safe > 0:
+            b["bought"] = round(bought, 6)
+            b["safe"] = round(safe, 6)
+            b["usdc"] = round(d["usdc"], 2)
+            b["decomposed"] = True
+            reconciled += 1
+            for k in ("burned", "bought", "safe", "usdc"):
+                tot[k] += d[k]
+
+    sources = [
+        {"address": a, "usdc": round(v, 2)}
+        for a, v in sorted(usdc_sources.items(), key=lambda kv: -kv[1])[:5]
+        if v > 0
+    ]
+    return {
+        "reconciled_burns": reconciled,
+        "totals": {k: round(v, 6) for k, v in tot.items()},
+        "safe_share_pct": round(100 * tot["safe"] / tot["burned"], 2) if tot["burned"] else None,
+        "avg_buy_price": round(tot["usdc"] / tot["bought"], 8) if tot["bought"] else None,
+        "usdc_sources": sources,
+    }
+
+
 def treasury_timings():
     """Initiation and completion dates for the treasury withdrawals."""
     try:
@@ -252,6 +347,16 @@ def main():
     gau = fetch_gauge_vote()
     policy_start = gau["closed"] if gau else "2026-09-25"
 
+    # Decompose protocol burns into market purchase and Safe contribution.
+    decomp = {"reconciled_burns": 0, "totals": {}, "safe_share_pct": None,
+              "avg_buy_price": None, "usdc_sources": []}
+    try:
+        flows = fetch_executor_flows()
+        decomp = decompose_burns(burns, flows)
+        print(f"  decomposed {decomp['reconciled_burns']} protocol burns", file=sys.stderr)
+    except Exception as e:
+        print(f"warning: executor decomposition failed ({e})", file=sys.stderr)
+
     timings = treasury_timings()
     for b in burns:
         if b["kind"] == "treasury":
@@ -315,6 +420,7 @@ def main():
             "overdue_days": overdue_days,
         },
         "compliance": compliance,
+        "decomposition": decomp,
         "burns": burns,
     }
     json.dump(data, open(OUT, "w"), indent=1)

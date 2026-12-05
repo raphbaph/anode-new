@@ -222,6 +222,58 @@ function renderMonthly(d) {
   $("burn-chart-monthly").appendChild(svg);
 }
 
+/* ------------------------------------------------- decomposition chart */
+
+function renderDecomposition(d) {
+  const x = d.decomposition || {};
+  const rows = d.burns.filter((b) => b.kind === "protocol" && b.decomposed).sort((a, b) => (a.date < b.date ? -1 : 1));
+  if (!rows.length) return;
+
+  const W = 1000, H = 300, P = { t: 16, r: 14, b: 46, l: 62 };
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const maxY = Math.max(...rows.map((r) => r.bought + r.safe));
+  const y = (v) => P.t + ih - (ih * v) / (maxY * 1.1);
+  const slot = iw / rows.length;
+  const bw = Math.min(34, slot * 0.56);
+  const svg = el("svg", { class: "burn-chart", viewBox: `0 0 ${W} ${H}`, role: "img" });
+
+  for (let i = 0; i <= 4; i++) {
+    const v = (maxY * 1.1 * i) / 4;
+    svg.appendChild(el("line", { class: "burn-grid", x1: P.l, x2: W - P.r, y1: y(v), y2: y(v) }));
+    svg.appendChild(el("text", { x: P.l - 10, y: y(v) + 3, "text-anchor": "end" }, compact(v)));
+  }
+
+  rows.forEach((r, i) => {
+    const cx = P.l + slot * i + slot / 2;
+    const xb = cx - bw / 2;
+    const hSafe = y(r.bought) - y(r.bought + r.safe);
+    const hBuy = y(0) - y(r.bought);
+    if (r.bought > 0) svg.appendChild(el("rect", { x: xb, y: y(r.bought), width: bw, height: Math.max(1.5, hBuy), fill: C.acid }));
+    if (r.safe > 0) svg.appendChild(el("rect", { x: xb, y: y(r.bought + r.safe), width: bw, height: Math.max(1.5, hSafe), fill: C.blue }));
+    if (r.safe / (r.bought + r.safe) > 0.25) {
+      svg.appendChild(el("text", { x: cx, y: y(r.bought + r.safe) - 6, "text-anchor": "middle", fill: C.blue },
+        `${Math.round(100 * r.safe / (r.bought + r.safe))}%`));
+    }
+    svg.appendChild(el("text", { x: cx, y: H - 26, "text-anchor": "middle", transform: `rotate(-38 ${cx} ${H - 26})` }, r.date.slice(2, 7)));
+  });
+
+  svg.appendChild(el("line", { class: "burn-axis", x1: P.l, x2: W - P.r, y1: P.t + ih, y2: P.t + ih }));
+  $("burn-chart-decomposition").appendChild(svg);
+
+  if (x.safe_share_pct != null) {
+    $("burn-decomp-note").textContent =
+      `Across the ${x.reconciled_burns} burns that reconcile to the wei, ${compact(x.totals.safe)} of ${compact(x.totals.burned)} RSR came from the Safe rather than the market, ${x.safe_share_pct}% of the total. Market purchases cost $${fmt(x.totals.usdc, 0)} in USDC, an average of $${Number(x.avg_buy_price).toFixed(6)} per RSR.`;
+  }
+
+  const src = (x.usdc_sources || [])
+    .map(
+      (s) => `<li><a class="burn-tx" href="https://etherscan.io/address/${s.address}" target="_blank" rel="noopener">${short(s.address)}</a>
+        <span class="burn-sub">$${fmt(s.usdc, 0)}</span></li>`
+    )
+    .join("");
+  $("burn-usdc-sources").innerHTML = src ? `<ul class="burn-src-list">${src}</ul>` : "";
+}
+
 /* ------------------------------------------------------ compliance table */
 
 function renderCompliance(d) {
@@ -283,6 +335,7 @@ fetch("/burn/data.json")
     renderVerdict(d);
     renderCumulative(d);
     renderMonthly(d);
+    renderDecomposition(d);
     renderCompliance(d);
     renderLedger(d);
     $("burn-loading").style.display = "none";

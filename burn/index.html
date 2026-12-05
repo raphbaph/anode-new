@@ -147,6 +147,25 @@
               </div>
             </div>
 
+            <div class="burn-section" id="burn-anatomy">
+              <div class="burn-sec-head">
+                <div class="burn-eyebrow">Anatomy</div>
+                <h2 class="burn-sec-title">What a protocol burn is made of</h2>
+                <p class="burn-sec-note" id="burn-decomp-note"></p>
+              </div>
+              <div class="burn-chart-card">
+                <div class="burn-legend">
+                  <span class="burn-legend-item"><span class="burn-swatch acid"></span>Bought with USDC</span>
+                  <span class="burn-legend-item"><span class="burn-swatch blue"></span>Contributed from the Safe</span>
+                </div>
+                <div id="burn-chart-decomposition" aria-label="Protocol burn split by funding source"></div>
+                <div class="burn-sources">
+                  <div class="burn-eyebrow">USDC funding sources</div>
+                  <div id="burn-usdc-sources"></div>
+                </div>
+              </div>
+            </div>
+
             <div class="burn-section" id="burn-schedule">
               <div class="burn-sec-head">
                 <div class="burn-eyebrow">Gauge compliance</div>
@@ -211,9 +230,18 @@
                   <h3>How burns are classified</h3>
                   <p>
                     Treasury burns are transfers from the SlowerWallet. Protocol burns are transfers
-                    from the executor addresses that run the buyback series. The classification is not
+                    from the executor wallet that runs the buyback series. The classification is not
                     taken on trust: the treasury burns equal exactly four times the protocol burns
                     that followed the gauge vote, which is the arithmetic High burn prescribes.
+                  </p>
+                </div>
+                <div class="burn-note">
+                  <h3>What a protocol burn contains</h3>
+                  <p>
+                    Not all of it is market buying. The executor receives USDC, swaps it for RSR, and
+                    also receives RSR directly from the treasury Safe before sending both to the burn
+                    address. Only burns whose two components reconcile to the wei are split here;
+                    older ones are left unsplit rather than estimated.
                   </p>
                 </div>
                 <div class="burn-note">

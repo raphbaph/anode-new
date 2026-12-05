@@ -123,6 +123,25 @@ svg.burn-chart text { fill: var(--paper-dim); font-family: var(--mono); font-siz
 svg.burn-chart .burn-grid { stroke: rgba(242, 240, 232, 0.09); stroke-width: 1; }
 svg.burn-chart .burn-axis { stroke: rgba(242, 240, 232, 0.28); stroke-width: 1; }
 
+/* Dark-card overrides: these blocks sit on ink, so text must be light. */
+.burn-chart-card .burn-eyebrow { color: var(--paper-dim); opacity: 1; }
+.burn-chart-card .burn-tx { border-color: rgba(242, 240, 232, 0.2); color: var(--paper-dim); }
+.burn-chart-card .burn-tx:hover { border-color: var(--acid); color: var(--acid); }
+.burn-chart-card .burn-sub { color: var(--paper-dim); opacity: 0.75; }
+
+.burn-sources { border-top: 1px solid rgba(242, 240, 232, 0.12); margin-top: 16px; padding-top: 16px; }
+.burn-src-list {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 11px;
+  gap: 8px 24px;
+  list-style: none;
+  margin: 10px 0 4px;
+  padding: 0;
+}
+.burn-src-list li { align-items: baseline; display: flex; gap: 8px; }
+
 /* ----------------------------------------------------------------- tables */
 
 .burn-table-wrap { overflow-x: auto; }
