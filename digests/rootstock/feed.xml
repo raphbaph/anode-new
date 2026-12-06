@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-12-06</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-12-06/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-06/</guid>
+      <pubDate>Sun, 06 Dec 2026 09:40:00 +0000</pubDate>
+      <description>No new proposals; IBUKI commented on the 1delta (2608) and BitChill (2611) grant threads, and a new member asked about Trezor cold storage for RBTC.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-05</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-05/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-05/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-05/</guid>
       <pubDate>Thu, 05 Nov 2026 09:40:00 +0000</pubDate>
       <description>No new proposals; two pre-AMA grants (Predge, RPCDrift) advanced through delegate scrutiny and the Andromeda pilot posted interim metrics ahead of its Nov 11 report.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-10-29</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-10-29/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-10-29/</guid>
-      <pubDate>Thu, 29 Oct 2026 09:40:00 +0000</pubDate>
-      <description>No new topics, but detailed delegate scrutiny on two grant proposals: Predge 2610 and RPCDrift.</description>
     </item>
   </channel>
 </rss>
