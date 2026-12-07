@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-07</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-07/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-07/</guid>
+      <pubDate>Mon, 07 Dec 2026 09:40:00 +0000</pubDate>
+      <description>The eUSD Revenue Share Programme Update received a reply from ham confirming bridging operations will still be active at the next snapshot and that review comments will be taken into account.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-06</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-06/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-06/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-07/</guid>
       <pubDate>Sat, 07 Nov 2026 09:40:00 +0000</pubDate>
       <description>No new topics or posts on the Reserve Protocol forum on 2026-11-07.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-06</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-06/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-06/</guid>
-      <pubDate>Fri, 06 Nov 2026 09:40:00 +0000</pubDate>
-      <description>No new topics or posts on the Reserve forum in this window.</description>
     </item>
   </channel>
 </rss>
