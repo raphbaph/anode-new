@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-12-08</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-12-08/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-08/</guid>
+      <pubDate>Tue, 08 Dec 2026 09:40:00 +0000</pubDate>
+      <description>No new topics or proposals; the BitChill Milestone 1 vote drew new delegate votes, with DAOplomats and Axia For and Tané Against over unproven V2 demand.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-07</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-07/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-07/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-07/</guid>
       <pubDate>Sat, 07 Nov 2026 09:40:00 +0000</pubDate>
       <description>No new topics; one new post. Tane restated on the Andromeda Core thread that stage payments only trigger after the pilot clears its gate.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-11-06</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-11-06/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-06/</guid>
-      <pubDate>Fri, 06 Nov 2026 09:40:00 +0000</pubDate>
-      <description>No new topics; one new post. DAOstar_gov asked SwaptoX to document how API incidents are communicated to integrators.</description>
     </item>
   </channel>
 </rss>
