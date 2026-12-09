@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-09</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-09/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-09/</guid>
+      <pubDate>Wed, 09 Dec 2026 09:40:00 +0000</pubDate>
+      <description>Delegate 0xd15co voted FOR the eUSD Revenue Share update, ham moved to supportive on the Index DTF 6.0.0 RFC, and new threads opened on RSR burn monitoring and deprecated DTF holder outreach.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-08</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-08/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-08/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-09/</guid>
       <pubDate>Mon, 09 Nov 2026 09:40:00 +0000</pubDate>
       <description>No new topics; the eUSD revenue share report had a TVL error corrected and a delegate voted on shared vlRSR proposal thresholds.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-08</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-08/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-08/</guid>
-      <pubDate>Sun, 08 Nov 2026 09:40:00 +0000</pubDate>
-      <description>No new topics or posts on the Reserve forum in this window.</description>
     </item>
   </channel>
 </rss>
