@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A research note on Dutch auction bidder concentration opened in Governance and Delegates, and the shared vlRSR vaults thread continued with follow-up questions from NRSR." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#0a0d0c" />
+    <link rel="canonical" href="https://www.anode.gg/digests/reserve/2026-12-10/" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Reserve Protocol governance digest RSS" href="/digests/reserve/feed.xml" />
+    <meta property="article:published_time" content="2026-12-10" />
+    <meta property="og:type" content="article" /><meta property="og:site_name" content="Anode" /><meta property="og:url" content="https://www.anode.gg/digests/reserve/2026-12-10/" />
+    <meta property="og:title" content="Reserve Protocol governance digest: 2026-12-10 | Anode" /><meta property="og:description" content="A research note on Dutch auction bidder concentration opened in Governance and Delegates, and the shared vlRSR vaults thread continued with follow-up questions from NRSR." /><meta property="og:image" content="https://www.anode.gg/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Reserve Protocol governance digest: 2026-12-10 | Anode" /><meta name="twitter:description" content="A research note on Dutch auction bidder concentration opened in Governance and Delegates, and the shared vlRSR vaults thread continued with follow-up questions from NRSR." /><meta name="twitter:image" content="https://www.anode.gg/og-image.png" />
+    <title>Reserve Protocol governance digest: 2026-12-10 | Anode</title>
+    <script type="application/ld+json">
+      {"@context": "https://schema.org","@graph": [{"@type": "Article","@id": "https://www.anode.gg/digests/reserve/2026-12-10/#article","url": "https://www.anode.gg/digests/reserve/2026-12-10/","headline": "Reserve Protocol governance digest: 2026-12-10","description": "A research note on Dutch auction bidder concentration opened in Governance and Delegates, and the shared vlRSR vaults thread continued with follow-up questions from NRSR.","datePublished": "2026-12-10","inLanguage": "en","author": {"@type": "Organization","@id": "https://www.anode.gg/#organization","name": "Anode"},"publisher": {"@id": "https://www.anode.gg/#organization"},"isPartOf": {"@id": "https://www.anode.gg/digests/reserve/#webpage"},"image": "https://www.anode.gg/og-image.png"},{"@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "Anode","item": "https://www.anode.gg/"},{"@type": "ListItem","position": 2,"name": "Digests","item": "https://www.anode.gg/digests/"},{"@type": "ListItem","position": 3,"name": "Reserve Protocol","item": "https://www.anode.gg/digests/reserve/"},{"@type": "ListItem","position": 4,"name": "2026-12-10","item": "https://www.anode.gg/digests/reserve/2026-12-10/"}]}]}
+    </script>
+    <link rel="stylesheet" href="/styles.css" /><link rel="stylesheet" href="/pages.css" /><link rel="stylesheet" href="/digests.css" />
+  </head>
+  <body class="page-body">
+    <div class="site-shell">
+      <!-- partial:header -->
+      <header class="site-header">
+        <a class="wordmark" href="/" aria-label="Anode home">
+          <span class="wordmark-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="wordmark-name">ANODE</span><span class="wordmark-sub">RESEARCH</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="/practice/">Practice</a>
+          <a href="/research/">Research</a>
+          <a href="/tools/">Tools</a>
+          <a href="/digests/" aria-current="page">Digests</a>
+          <a href="/about/">About</a>
+        </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <a class="header-cta" href="mailto:hello@anode.gg">
+          <span>Start a conversation</span>
+          <span class="arrow">↗</span>
+        </a>
+      </header>
+      <!-- /partial:header -->
+      <main>
+        <section class="page-hero" aria-labelledby="page-title"><div class="page-hero-inner"><p class="page-kicker">Governance digest / Reserve Protocol</p><h1 id="page-title">Reserve Protocol digest,<br /><em>2026-12-10.</em></h1><p class="page-deck">A research note on Dutch auction bidder concentration opened in Governance and Delegates, and the shared vlRSR vaults thread continued with follow-up questions from NRSR.</p><div class="page-meta"><span>Window: 2026-12-09 09:15 to 2026-12-10 09:15 UTC</span><span>Published 2026-12-10 UTC</span></div></div></section>
+        <section class="page-content" aria-label="Digest content"><div class="page-content-inner">
+          <p class="digest-note">Independent daily summary of public forum activity, compiled by Anode Research. Not an official communication of Reserve or Rootstock Collective. Anode participates in both as a delegate.</p>
+          <div class="article-copy digest-body">
+<h2>New topics</h2>
+<ul>
+<li>Topic 1818, Who bids in Dutch auctions on eUSD, ETH+, hyUSD and USD3 (https://forum.reserve.org/t/1818), Governance and Delegates, by pierre2gelis09, an independent researcher. The note covers 266 Dutch trades opened by the BackingManagers of eUSD, ETH+, hyUSD and USD3, from start block 18,486,842 through settlement block 26,186,166, read on 5 December 2026. It does not propose a change. Of the 266 trades, 244 settled with a bid and 22 closed with no bid. Of the 244, 216 were bidWithCallback calls from five addresses. The median gap between the amount received and the amount required, in basis points of the amount required, was 4.5 for eUSD (100 trades), 4.9 for USD3 (62), 5.4 for hyUSD (15) and 16.6 for ETH+ (67). On 13 October 2026, 21 eUSD Dutch trades settled, all by callback; on the 17 with a full cash reading, lots of about $16.65 million at redemption value, the trade contracts received $27,767 more than their own bidAmount at the fill block, and the callers kept $1,754 of gross cash, about 1.0 to 1.1 basis points of the lots, with $1,184 remaining after gas and tips paid to block builders. The note closes by asking whether the concentration of bidder() addresses is something already followed.</li>
+</ul>
+<h2>Discussion by topic</h2>
+<ul>
+<li>Topic 1810, Shared vlRSR Vaults (https://forum.reserve.org/t/1810): NRSR posted three follow-up replies. To ham, NRSR said the absence of slashing and the restrictions on optimistic governance are reassuring, noted that the StakingVault remains upgradeable through standard governance subject to version registry restrictions, asked whether an attack on an individual DTF and an attack on the governance of the shared vault itself should be distinguished, noted that the unstaking delay can be increased to 28 days, and asked whether weekly or monthly monitoring would be sufficient. NRSR also asked tbrent for input on whether the deployed shared vault implementations are covered by a publicly available security audit. To Raphael_Anode (Anode), NRSR said the primary objective over the next six to twelve months is to accumulate additional RSR rather than generate immediate dollar-denominated income, that comparing the displayed APYs with the protocol&#x27;s recent revenue figures raises questions about the sustainability of double-digit yields, and asked how to distinguish revenue allocated to protocol burns from revenue distributed to vlRSR holders, whether safeguards exist to preserve sufficient revenue for vlRSR holders after the introduction of self-fees, and what indicators to watch. To plabo.niyer, NRSR said the suggestion to reconstruct vault rewards from on-chain transactions is exactly the approach they would like to follow, that they identified the three shared vlRSR vault addresses and reviewed the TokenJar mechanism but have not yet been able to reconstruct historical fee-generated rewards or distinguish them from deposits, and asked for a verified list of TokenJar addresses feeding each vault, an existing Dune dashboard or on-chain query that separates rewards from deposits, and a methodology for reconstructing historical returns. NRSR also noted finding discussions of proposal spam and potentially malicious proposals but no comprehensive incident report distinguishing attempted attacks, approved proposals, executed proposals and actual financial losses.</li>
+</ul>
+<ul>
+<li>Topic 1816, Holders of deprecated DTFs who never open the Reserve app (https://forum.reserve.org/t/1816): Raphael_Anode (Anode) replied to Anzus_GemWallet that there is no dedicated off-app notification path beyond governance posts and social announcements, that redemptions remain open indefinitely via the direct URL or by calling redeem() on the Folio contract, that deprecateFolio() sets isDeprecated() so indexers and wallets querying the Folio ABI can read it on-chain, and that the plain-language holder note idea will be used as a template going forward, including for past deprecations.</li>
+</ul>
+<h2>Sentiment</h2>
+<p>Topic 1810 remains a constructive question and answer exchange, with NRSR pressing on revenue attribution and safeguards. Topic 1816 is a supportive exchange in which Raphael_Anode (Anode) committed to a holder-note template for deprecation RFCs. Topic 1818 is a neutral research note with an open question on bidder concentration.</p>
+<h2>What to watch</h2>
+<ul>
+<li>Topic 1818: the author asks whether the concentration of bidder() addresses in Dutch auctions is already followed; no reply yet.</li>
+<li>Topic 1810: NRSR asked for tbrent&#x27;s input on audit coverage of the deployed shared vault implementations and asked where a comprehensive governance incident report can be found; both open.</li>
+<li>Topic 1816: Raphael_Anode (Anode) committed to adding plain-language holder notes to deprecation RFCs going forward.</li>
+<li>The eUSD Revenue Share Programme Update implementation vote remains live; no new delegate disclosures in this window.</li>
+</ul>
+          </div>
+          <nav class="digest-pager" aria-label="Digest navigation"><a href="/digests/reserve/2026-12-09/">Previous: 2026-12-09</a><a href="/digests/reserve/">All Reserve Protocol digests</a></nav>
+        </div></section>
+      </main>
+      <!-- partial:footer -->
+      <footer class="site-footer">
+        <div class="footer-mark"><span class="wordmark-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>ANODE</span></div>
+        <p>Decision systems, incentive design &amp; coordination research.</p>
+        <div class="footer-links"><a href="/practice/">Practice</a><a href="/research/">Research</a><a href="/tools/">Tools</a><a href="/digests/">Digests</a><a href="/about/">About</a><a href="mailto:hello@anode.gg">Email</a><a href="/privacy/">Privacy</a></div>
+      </footer>
+      <script src="/nav.js" defer></script>
+      <!-- /partial:footer -->
+    </div>
+  </body>
+</html>

@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-10</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-10/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-10/</guid>
+      <pubDate>Thu, 10 Dec 2026 09:40:00 +0000</pubDate>
+      <description>A research note on Dutch auction bidder concentration opened in Governance and Delegates, and the shared vlRSR vaults thread continued with follow-up questions from NRSR.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-09</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-09/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-09/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-10/</guid>
       <pubDate>Tue, 10 Nov 2026 09:40:00 +0000</pubDate>
       <description>A forum user pushed back on the open marketplace proposal, arguing the crypto market is too immature for broad token support.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-09</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-09/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-09/</guid>
-      <pubDate>Mon, 09 Nov 2026 09:40:00 +0000</pubDate>
-      <description>No new topics; the eUSD revenue share report had a TVL error corrected and a delegate voted on shared vlRSR proposal thresholds.</description>
     </item>
   </channel>
 </rss>
