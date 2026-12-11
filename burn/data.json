@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10 23:10 UTC",
+ "generated_at": "2026-12-11 23:47 UTC",
  "token": {
   "symbol": "RSR",
   "address": "0x320623b8e4ff03373931769a31fc52a4e78b5d70",
@@ -32,28 +32,28 @@
   "reset": "Quarterly, after the quarterly report and community call"
  },
  "totals": {
-  "all": 233283909.882756,
-  "protocol": 146360573.393555,
+  "all": 243628131.7561,
+  "protocol": 156704795.266899,
   "treasury": 86917084.0244,
   "other": 6252.464801
  },
  "supply": {
-  "burned_pct_of_total": 0.2333,
-  "burned_pct_ex_treasury": 0.1464
+  "burned_pct_of_total": 0.2436,
+  "burned_pct_ex_treasury": 0.1567
  },
  "policy": {
-  "expected_treasury_since_start": 86917084.633568,
+  "expected_treasury_since_start": 128293972.126944,
   "actual_treasury_since_start": 86917084.0244,
-  "shortfall": 0.609168,
-  "compliance_pct": 100.0,
-  "protocol_burns_since_start": 2,
+  "shortfall": 41376888.102544,
+  "compliance_pct": 67.75,
+  "protocol_burns_since_start": 3,
   "treasury_burns_since_start": 2
  },
  "cadence": {
-  "median_gap_days": 31,
-  "last_protocol_burn": "2026-10-30",
-  "next_expected": "2026-11-30",
-  "overdue_days": 10
+  "median_gap_days": 31.5,
+  "last_protocol_burn": "2026-12-11",
+  "next_expected": "2027-01-11",
+  "overdue_days": null
  },
  "compliance": [
   {
@@ -79,18 +79,30 @@
    "delta": -0.609088,
    "days_protocol_to_treasury": 34,
    "status": "executed"
+  },
+  {
+   "protocol_date": "2026-12-11",
+   "protocol_amount": 10344221.873344,
+   "protocol_tx": "0xaabe83b032ee077df0f473222ada4bb9b87e5543c146b0cfb9ee6719591824a9",
+   "expected_treasury": 41376887.493376,
+   "actual_treasury": null,
+   "treasury_date": null,
+   "treasury_tx": null,
+   "delta": null,
+   "days_protocol_to_treasury": null,
+   "status": "missing"
   }
  ],
  "decomposition": {
-  "reconciled_burns": 9,
+  "reconciled_burns": 10,
   "totals": {
-   "burned": 105978304.568759,
-   "bought": 76899129.844143,
-   "safe": 29079174.724617,
-   "usdc": 121557.151709
+   "burned": 116322526.442103,
+   "bought": 85980931.693835,
+   "safe": 30341594.748268,
+   "usdc": 132261.587002
   },
-  "safe_share_pct": 27.44,
-  "avg_buy_price": 0.00158074,
+  "safe_share_pct": 26.08,
+  "avg_buy_price": 0.00153827,
   "usdc_sources": [
    {
     "address": "0xcad97616f91872c02ba3553db315db4015cbe850",
@@ -98,7 +110,11 @@
    },
    {
     "address": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
-    "usdc": 33932.79
+    "usdc": 37198.75
+   },
+   {
+    "address": "0x9e64d18073cd8ec20e2680124d0551ba1629fa20",
+    "usdc": 12169.6
    },
    {
     "address": "0xfd03abcadaf3f930fa4e37eb2f6ea3a44a41b7f0",
@@ -107,111 +123,12 @@
    {
     "address": "0x0000000000000000000000000000000000000000",
     "usdc": 11615.13
-   },
-   {
-    "address": "0xc026395860db2d07ee33e05fe50ed7bd583189c7",
-    "usdc": 10591.37
    }
   ]
  },
  "revenue": {
-  "trader": "0x6E20823cA50aA026b99789c8D468a01f8aA3581C",
-  "monthly": [
-   {
-    "month": "2026-01",
-    "rsr_leg": 4033353.127188,
-    "rsr_leg_usd": 10352.61,
-    "usdc_buys": 9215.61,
-    "price": 0.00256675
-   },
-   {
-    "month": "2026-02",
-    "rsr_leg": 5375262.219437,
-    "rsr_leg_usd": 8601.71,
-    "usdc_buys": 0,
-    "price": 0.00160024
-   },
-   {
-    "month": "2026-03",
-    "rsr_leg": 8702109.344799,
-    "rsr_leg_usd": 14123.18,
-    "usdc_buys": 17668.0,
-    "price": 0.00162296
-   },
-   {
-    "month": "2026-04",
-    "rsr_leg": 8033996.770662,
-    "rsr_leg_usd": 13016.76,
-    "usdc_buys": 16602.57,
-    "price": 0.00162021
-   },
-   {
-    "month": "2026-05",
-    "rsr_leg": 10146415.660774,
-    "rsr_leg_usd": 18435.94,
-    "usdc_buys": 5254.73,
-    "price": 0.00181699
-   },
-   {
-    "month": "2026-06",
-    "rsr_leg": 8102784.232414,
-    "rsr_leg_usd": 10923.85,
-    "usdc_buys": 7662.15,
-    "price": 0.00134816
-   },
-   {
-    "month": "2026-07",
-    "rsr_leg": 365402.159029,
-    "rsr_leg_usd": 445.9,
-    "usdc_buys": 12371.46,
-    "price": 0.0012203
-   },
-   {
-    "month": "2026-08",
-    "rsr_leg": 1450594.915919,
-    "rsr_leg_usd": 1876.65,
-    "usdc_buys": 22955.45,
-    "price": 0.00129371
-   },
-   {
-    "month": "2026-09",
-    "rsr_leg": 1620514.258669,
-    "rsr_leg_usd": 2454.61,
-    "usdc_buys": 18377.94,
-    "price": 0.00151471
-   },
-   {
-    "month": "2026-10",
-    "rsr_leg": 3119860.835757,
-    "rsr_leg_usd": 5466.78,
-    "usdc_buys": 11449.25,
-    "price": 0.00175225
-   },
-   {
-    "month": "2026-11",
-    "rsr_leg": 996255.843825,
-    "rsr_leg_usd": 1384.17,
-    "usdc_buys": 0,
-    "price": 0.00138937
-   },
-   {
-    "month": "2026-12",
-    "rsr_leg": 807201.33282,
-    "rsr_leg_usd": 873.55,
-    "usdc_buys": 0,
-    "price": 0.00108219
-   }
-  ],
-  "leg_avg_usd_pre": 14124.93,
-  "leg_avg_usd_post": 2795.55,
-  "leg_drop_usd": 11329.38,
-  "deprecation": {
-   "dtf_count": 4,
-   "tvl_usd": 268000,
-   "annual_fees_usd": 9350,
-   "monthly_fees_usd": 779.17,
-   "share_of_drop_pct": 6.88
-  }
+  "monthly": [],
+  "deprecation": {}
  },
  "burns": [
   {
@@ -544,16 +461,7 @@
    "method": "completeWithdrawal",
    "kind": "treasury",
    "sender_label": "Treasury (SlowerWallet)",
-   "timing": {
-    "72": {
-     "completed": "2026-12-03",
-     "initiated": "2026-10-04"
-    },
-    "73": {
-     "completed": "2026-12-03",
-     "initiated": "2026-10-30"
-    }
-   }
+   "timing": null
   },
   {
    "block": 26546009,
@@ -565,16 +473,22 @@
    "method": "completeWithdrawal",
    "kind": "treasury",
    "sender_label": "Treasury (SlowerWallet)",
-   "timing": {
-    "72": {
-     "completed": "2026-12-03",
-     "initiated": "2026-10-04"
-    },
-    "73": {
-     "completed": "2026-12-03",
-     "initiated": "2026-10-30"
-    }
-   }
+   "timing": null
+  },
+  {
+   "block": 26607628,
+   "ts": "2026-12-11T14:39:47.000000Z",
+   "date": "2026-12-11",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 10344221.873344,
+   "tx": "0xaabe83b032ee077df0f473222ada4bb9b87e5543c146b0cfb9ee6719591824a9",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor",
+   "decomposed": true,
+   "bought": 9081801.849692,
+   "safe": 1262420.023651,
+   "usdc": 10704.44
   }
  ]
 }
