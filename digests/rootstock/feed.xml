@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-12-11</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-12-11/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-11/</guid>
+      <pubDate>Fri, 11 Dec 2026 09:40:00 +0000</pubDate>
+      <description>BitChill&#x27;s Milestone 1 proposal passed quorum with the Zealynx audit underway, and Curia, DAOstar_gov and Axia Network voted For the November delegate compensation proposal.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-09</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-09/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-09/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-09/</guid>
       <pubDate>Mon, 09 Nov 2026 09:40:00 +0000</pubDate>
       <description>Two delegate votes, both For, on GRANT 2611 (Recognized Delegate Compensation) and no new topics on the forum in this window.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-11-08</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-11-08/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-08/</guid>
-      <pubDate>Sun, 08 Nov 2026 09:40:00 +0000</pubDate>
-      <description>One new post: PGov voted For GRANT 2611 Recognized Delegate Compensation for October, 4,000 USDRIF total.</description>
     </item>
   </channel>
 </rss>
