@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-15</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-15/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-15/</guid>
+      <pubDate>Tue, 15 Dec 2026 09:40:00 +0000</pubDate>
+      <description>One reply in the deprecated DTF holder disclosure thread; no new topics or proposals.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-14</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-14/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-14/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-16/</guid>
       <pubDate>Mon, 16 Nov 2026 09:40:00 +0000</pubDate>
       <description>R72 posted a monthly delegate summary covering a corrected eUSD Revenue Share Programme vote and support for governance security upgrades.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-14</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-14/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-14/</guid>
-      <pubDate>Sat, 14 Nov 2026 09:40:00 +0000</pubDate>
-      <description>Raphael_Anode (Anode) published the weekly State of Things writeup. No new proposals or replies in the window.</description>
     </item>
   </channel>
 </rss>
