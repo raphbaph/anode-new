@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-16</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-16/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-16/</guid>
+      <pubDate>Wed, 16 Dec 2026 09:40:00 +0000</pubDate>
+      <description>Raphael_Anode (Anode) published the State of Things community report covering November 13 to December 15, 2026.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-15</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-15/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-15/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-17/</guid>
       <pubDate>Tue, 17 Nov 2026 09:40:00 +0000</pubDate>
       <description>A guide to the DTF deprecation and redemption process was posted, covering CLX, DFX, DGI and BGCI.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-16</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-16/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-16/</guid>
-      <pubDate>Mon, 16 Nov 2026 09:40:00 +0000</pubDate>
-      <description>R72 posted a monthly delegate summary covering a corrected eUSD Revenue Share Programme vote and support for governance security upgrades.</description>
     </item>
   </channel>
 </rss>
