@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-12-17</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-12-17/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-17/</guid>
+      <pubDate>Thu, 17 Dec 2026 09:40:00 +0000</pubDate>
+      <description>No new topics. santibitcoin raises a perception concern on the 2609 Kleros Foresight Milestone 1 thread about prediction markets reading as betting in Latin America.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-14</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-14/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-14/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-13/</guid>
       <pubDate>Fri, 13 Nov 2026 09:40:00 +0000</pubDate>
       <description>Predge narrows Milestone 1 scope to on-chain verifiability, SwaptoX reports Milestone 3 with the DApp live on app.swaptox.com.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-11-12</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-11-12/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-12/</guid>
-      <pubDate>Thu, 12 Nov 2026 09:40:00 +0000</pubDate>
-      <description>Andromeda Core closes the FES pilot with an inconclusive result and requests no payment.</description>
     </item>
   </channel>
 </rss>

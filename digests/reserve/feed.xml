@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-17</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-17/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-17/</guid>
+      <pubDate>Thu, 17 Dec 2026 09:40:00 +0000</pubDate>
+      <description>Two RFCs opened: an update to the eUSD Revenue Share Programme and upgrading Yield DTFs to release 4.3.0 with a 15-day trading delay.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-16</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-16/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-16/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-18/</guid>
       <pubDate>Wed, 18 Nov 2026 09:40:00 +0000</pubDate>
       <description>No new topics or proposals; Raphael_Anode (Anode) posted November delegate compensation analytics for the Delegate Program, updated to include AI DTF votes.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-17</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-17/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-17/</guid>
-      <pubDate>Tue, 17 Nov 2026 09:40:00 +0000</pubDate>
-      <description>A guide to the DTF deprecation and redemption process was posted, covering CLX, DFX, DGI and BGCI.</description>
     </item>
   </channel>
 </rss>
