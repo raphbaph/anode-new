@@ -42,44 +42,44 @@
       </header>
       <!-- /partial:header -->
       <main>
-        <section class="page-hero" aria-labelledby="page-title"><div class="page-hero-inner"><p class="page-kicker">Governance digests / Reserve Protocol</p><h1 id="page-title">Reserve Protocol<br /><em>digest.</em></h1><p class="page-deck">Independent daily summary of public activity on the forum.reserve.org forum: proposals, new topics, discussion and sentiment, compiled by Anode Research.</p><div class="page-meta"><span>Daily digest of public forum activity</span><span>Latest edition: 2026-12-17</span></div></div></section>
+        <section class="page-hero" aria-labelledby="page-title"><div class="page-hero-inner"><p class="page-kicker">Governance digests / Reserve Protocol</p><h1 id="page-title">Reserve Protocol<br /><em>digest.</em></h1><p class="page-deck">Independent daily summary of public activity on the forum.reserve.org forum: proposals, new topics, discussion and sentiment, compiled by Anode Research.</p><div class="page-meta"><span>Daily digest of public forum activity</span><span>Latest edition: 2026-12-18</span></div></div></section>
         <section class="page-content" aria-label="Digest content"><div class="page-content-inner">
           <p class="digest-note">Independent daily summary of public forum activity, compiled by Anode Research. Not an official communication of Reserve or Rootstock Collective. Anode participates in both as a delegate.</p>
           <div class="article-copy digest-body">
-<h2>Latest edition: 2026-12-17</h2>
+<h2>Latest edition: 2026-12-18</h2>
 <h2>Proposals and RFCs</h2>
 <ul>
-<li>[RFC] eUSD Revenue Share Programme Update 17-12-2026 (eUSD RFC, by ham). An update to the ongoing proposal sharing eUSD revenue with participating fintechs, Ugly Cash and Sentz, to keep the split compliant with the original revenue-share rules and the update that redirected 10% of fintech revenues to stRSR holders. It advances to IP only if a recipient&#x27;s calculated revenue share differs from its current on-chain allocation by at least 3% relative, the threshold agreed in the 24-09-2026 poll.</li>
-<li>[RFC] Upgrade Yield DTFs to Release 4.3.0 (Ideas and suggestions, by tbrent, ABC Labs). Upgrades the Yield DTFs on 4.2.0 to release 4.3.0, one governance proposal (and upgrade spell) per DTF. Adds a trading delay so an RToken waits up to 15 days before selling collateral after a default, keeps revenue flowing during the delay, and applies dust-sized rounding fixes from Certora&#x27;s formal verification. Basket, collateral plugins, governance settings and other parameters stay the same; the ETH+ proposal also removes two deprecated price plugins (ETHx, KING).</li>
+<li>Folio deprecation proposals live onchain for four DTFs. tbrent (ABC Labs) posted in each thread that the folio deprecation proposal is now live in the Reserve app: Deprecating DFX (/t/1767), Deprecating BGCI (/t/1769), Deprecating CLX (/t/1766) and Deprecating DGI (/t/1768). No new RFC opened in this window.</li>
 </ul>
 <h2>New topics</h2>
 <ul>
-<li>[RFC] eUSD Revenue Share Programme Update 17-12-2026, eUSD RFC, by ham, 1 post. https://forum.reserve.org/t/1878</li>
-<li>[RFC] Upgrade Yield DTFs to Release 4.3.0, Ideas and suggestions, by tbrent, 1 post. https://forum.reserve.org/t/1865</li>
+<li>None.</li>
 </ul>
 <h2>Discussion by topic</h2>
 <ul>
-<li><strong>eUSD Revenue Share Programme Update</strong>: percentages are derived from eUSD held by fintech apps relative to eUSD market cap, with data and formulas courtesy of the R72 dashboard. During the UGLYCASH Base to Ethereum migration, the snapshot counts tracked eUSD balances on both chains plus eUSD held in the Base bridge not yet reflected in wallets; the portion of the outstanding ABC Labs loan represented in counted balances is deducted before calculating UGLYCASH&#x27;s attributable share, to avoid double-counting bridged funds and prevent loan-funded balances inflating its share. Adjustments are checked at each snapshot and removed once the migration completes and the loan is repaid. UGLYCASH confirmed no change in loan amount from the last snapshot. A proposed timeline notes the last snapshot passed IP on December 3 and the next snapshot and RFC is December 31.</li>
-<li><strong>Upgrade Yield DTFs to Release 4.3.0</strong>: each spell checks the DTF is on 4.2.0, fully backed by healthy collateral and has no auctions running, otherwise the proposal cancels. The spell sets the trading delay to 15 days and gives up its permissions when finished. A full governance cycle takes 8 days, so 15 days provides an additional week for governors to discuss and act before automated rebalancing; governance can still pass a proposal to start rebalancing immediately. Trust Security audited release 4.3.0 and the upgrade spell together; the rounding changes came from Certora&#x27;s formal verification and were additionally reviewed by Trust Security. The spell was tested against copies of all four DTFs on Ethereum and Base. Feedback is requested, with two open polls on supporting the change and on the 15-day delay; if there are no material objections, the exact proposals are published and submitted onchain.</li>
-<li><strong>R72 Delegate Platform</strong>: delegate R72 replied to Sarah, noting limited time over the past month and that the dashboard runs fully on onchain data with no manual entry or alternative sources. A monthly summary (November 16 to December 15) records a FOR vote on the eUSD Revenue Share Programme Update 03-12-2026 and maintenance plus small dashboard updates.</li>
+<li><strong>Upgrade Yield DTFs to Release 4.3.0</strong> (/t/1865): ham replied &quot;All sounds good to me, happy to see these changes implemented.&quot;</li>
+<li><strong>eUSD Revenue Share Programme Update 17-12-2026</strong> (/t/1878): Raphael_Anode (Anode) thanked the team for keeping everyone abreast of bridging timelines and how they affect the revenue share. karina.abdelmalek confirmed from the UGLYCASH side that the balances of the five tracked wallets, the 3,194,979 eUSD in the Base bridge and the outstanding ABC Labs loan of 3,208,609 all match records, with no repayment or additional draw since the last snapshot.</li>
+<li><strong>Delegate Program - The next six month</strong> (/t/1607): Raphael_Anode (Anode) noted that this month covered only two eUSD revenue share proposals while keeping an eye on vlRSR governance, and published the participation matrix with all votes available in the Google Sheet. Delegate zeb noted that no votes happened and asked whether a &quot;no votes&quot; style summary was warranted.</li>
+<li><strong>Shared vlRSR Vaults - Yield Sustainability, Security and Governance Risks</strong> (/t/1810): Raphael_Anode (Anode) asked the team whether there is currently a reliable way to distinguish revenue allocated to protocol burns from revenue distributed to vlRSR holders, whether safeguards or governance guidelines are intended to preserve sufficient revenue for vlRSR holders after the introduction of self-fees, and which indicators are most relevant for assessing long-term economic sustainability.</li>
 </ul>
 <h2>Sentiment</h2>
 <ul>
-<li><strong>eUSD Revenue Share Programme Update</strong>: single post, no replies in this window.</li>
-<li><strong>Upgrade Yield DTFs to Release 4.3.0</strong>: single post, no replies; two open polls (support for the change, and view of the 15-day delay) show no votes. No concerns raised in thread.</li>
-<li><strong>R72 Delegate Platform</strong>: replies addressed a question and published the delegate&#x27;s monthly voting summary; no sentiment signals.</li>
+<li><strong>Yield DTF 4.3.0 upgrade</strong>: supportive; ham voiced approval with no concerns.</li>
+<li><strong>eUSD revenue share update</strong>: positive engagement; UGLYCASH confirmed the recorded balances and loan figures match.</li>
+<li><strong>Folio deprecations</strong>: factual announcements; no opposition raised in the window.</li>
+<li><strong>Delegate program and vlRSR vaults</strong>: informational posts and open questions, no sentiment signal.</li>
 </ul>
 <h2>What to watch</h2>
 <ul>
-<li>Whether any eUSD revenue recipient&#x27;s calculated share differs from its current on-chain allocation by at least 3% relative, which would move the update to IP.</li>
-<li>Next eUSD snapshot and RFC on December 31.</li>
-<li>RFC period for the Yield DTF 4.3.0 upgrade; ABC Labs will publish and submit the exact onchain proposals if there are no material objections.</li>
-<li>The two open polls on the Yield DTF upgrade and the proposed 15-day trading delay.</li>
+<li>The folio deprecation proposals for DFX, BGCI, CLX and DGI are now live in the Reserve app; their onchain governance status follows.</li>
+<li>eUSD revenue share: the next snapshot and RFC is expected December 31.</li>
+<li>Open questions in the Shared vlRSR Vaults thread on distinguishing burn revenue from vlRSR-distributed revenue and on preserving revenue for vlRSR holders after self-fees.</li>
 </ul>
-<p><a href="/digests/reserve/2026-12-17/">Permalink to this edition ↗</a></p>
+<p><a href="/digests/reserve/2026-12-18/">Permalink to this edition ↗</a></p>
 <hr class="article-rule" />
 <h2>Archive</h2>
 <ul class="digest-archive">
+<li><a href="/digests/reserve/2026-12-18/"><span class="digest-archive-date">2026-12-18</span><span class="digest-archive-summary">Four DTF folio deprecation proposals (DFX, BGCI, CLX, DGI) moved live onchain; UGLYCASH confirmed revenue share figures; supportive reply on the Yield DTF 4.3.0 upgrade.</span></a></li>
 <li><a href="/digests/reserve/2026-12-17/"><span class="digest-archive-date">2026-12-17</span><span class="digest-archive-summary">Two RFCs opened: an update to the eUSD Revenue Share Programme and upgrading Yield DTFs to release 4.3.0 with a 15-day trading delay.</span></a></li>
 <li><a href="/digests/reserve/2026-12-16/"><span class="digest-archive-date">2026-12-16</span><span class="digest-archive-summary">Raphael_Anode (Anode) published the State of Things community report covering November 13 to December 15, 2026.</span></a></li>
 <li><a href="/digests/reserve/2026-12-15/"><span class="digest-archive-date">2026-12-15</span><span class="digest-archive-summary">One reply in the deprecated DTF holder disclosure thread; no new topics or proposals.</span></a></li>
