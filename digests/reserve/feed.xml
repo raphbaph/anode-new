@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-19</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-19/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-19/</guid>
+      <pubDate>Sat, 19 Dec 2026 09:40:00 +0000</pubDate>
+      <description>No new topics or proposals; Raphael_Anode (Anode) replied in the Delegate Program thread that no vote rationales are needed and recommended an overhaul at the end of the cycle.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-18</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-18/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-18/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-20/</guid>
       <pubDate>Fri, 20 Nov 2026 09:40:00 +0000</pubDate>
       <description>ham posted a new eUSD RFC updating the Revenue Share Programme, including a tracked-UGLYCASH-wallet amendment, and Raphael_Anode commented, linking the eUSD economics discussion.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-19</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-19/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-19/</guid>
-      <pubDate>Thu, 19 Nov 2026 09:40:00 +0000</pubDate>
-      <description>Three Governance and Delegates IPs reported execution milestones on the vlRSR 1.1.0 optimistic governance rollout, CMC20 and ixEdel staking vault retirement proposals went live, and ham published the October ETHplus basket and liquidity review.</description>
     </item>
   </channel>
 </rss>

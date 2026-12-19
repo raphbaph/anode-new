@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-12-19</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-12-19/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-19/</guid>
+      <pubDate>Sat, 19 Dec 2026 09:40:00 +0000</pubDate>
+      <description>No new topics. A single reply on the SwaptoX Milestone 1 thread, topic 700, asks the grantee to confirm exact-amount token approval as default and post-swap allowance display and revocation.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-18</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-18/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-18/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-16/</guid>
       <pubDate>Mon, 16 Nov 2026 09:40:00 +0000</pubDate>
       <description>SwaptoX posted a Milestone 1 swap demonstration for the 2601 Grant SwaptoX Aggregator. No new topics.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-11-15</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-11-15/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-15/</guid>
-      <pubDate>Sun, 15 Nov 2026 09:40:00 +0000</pubDate>
-      <description>One new post, a courtesy acknowledgement in the 2611 Grant BitChill proposal thread. No new topics.</description>
     </item>
   </channel>
 </rss>
