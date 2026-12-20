@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-20</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-20/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-20/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:40:00 +0000</pubDate>
+      <description>No new topics or posts on the Reserve Protocol forum in this window; a quiet day.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-19</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-19/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-19/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-21/</guid>
       <pubDate>Sat, 21 Nov 2026 09:40:00 +0000</pubDate>
       <description>UGLYCASH announced eUSD reserves moving from Base to Ethereum mainnet; discussion continued on the open financial marketplace proposal.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-20</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-20/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-20/</guid>
-      <pubDate>Fri, 20 Nov 2026 09:40:00 +0000</pubDate>
-      <description>ham posted a new eUSD RFC updating the Revenue Share Programme, including a tracked-UGLYCASH-wallet amendment, and Raphael_Anode commented, linking the eUSD economics discussion.</description>
     </item>
   </channel>
 </rss>
