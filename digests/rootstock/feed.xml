@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-12-21</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-12-21/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-21/</guid>
+      <pubDate>Mon, 21 Dec 2026 09:40:00 +0000</pubDate>
+      <description>Four replies across four grant threads with no new topics or proposals; a grant applicant asks about a pending KYB pre-screening and IBUKI posts supportive feedback.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-19</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-19/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-19/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-17/</guid>
       <pubDate>Tue, 17 Nov 2026 09:40:00 +0000</pubDate>
       <description>SwaptoX asked whether an on-chain proposal is now required for its Milestone 3, and SEEDGov voted FOR the delegate compensation resubmission. No new topics.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-11-16</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-11-16/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-16/</guid>
-      <pubDate>Mon, 16 Nov 2026 09:40:00 +0000</pubDate>
-      <description>SwaptoX posted a Milestone 1 swap demonstration for the 2601 Grant SwaptoX Aggregator. No new topics.</description>
     </item>
   </channel>
 </rss>
