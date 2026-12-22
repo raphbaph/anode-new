@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-22</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-22/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-22/</guid>
+      <pubDate>Tue, 22 Dec 2026 09:40:00 +0000</pubDate>
+      <description>No new topics or posts on the Reserve Protocol forum in this window.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-20</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-20/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-20/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-22/</guid>
       <pubDate>Sun, 22 Nov 2026 09:40:00 +0000</pubDate>
       <description>Voting is live for CMC20 and ixEdel retirements; eUSD revenue share clarification pending; one unverified new topic posted.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-21</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-21/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-21/</guid>
-      <pubDate>Sat, 21 Nov 2026 09:40:00 +0000</pubDate>
-      <description>UGLYCASH announced eUSD reserves moving from Base to Ethereum mainnet; discussion continued on the open financial marketplace proposal.</description>
     </item>
   </channel>
 </rss>
