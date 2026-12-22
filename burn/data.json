@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19 12:36 UTC",
+ "generated_at": "2026-12-22 09:27 UTC",
  "token": {
   "symbol": "RSR",
   "address": "0x320623b8e4ff03373931769a31fc52a4e78b5d70",
@@ -94,37 +94,11 @@
   }
  ],
  "decomposition": {
-  "reconciled_burns": 10,
-  "totals": {
-   "burned": 116322526.442103,
-   "bought": 85980931.693835,
-   "safe": 30341594.748268,
-   "usdc": 132261.587002
-  },
-  "safe_share_pct": 26.08,
-  "avg_buy_price": 0.00153827,
-  "usdc_sources": [
-   {
-    "address": "0xcad97616f91872c02ba3553db315db4015cbe850",
-    "usdc": 71643.91
-   },
-   {
-    "address": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
-    "usdc": 37198.75
-   },
-   {
-    "address": "0x9e64d18073cd8ec20e2680124d0551ba1629fa20",
-    "usdc": 12169.6
-   },
-   {
-    "address": "0xfd03abcadaf3f930fa4e37eb2f6ea3a44a41b7f0",
-    "usdc": 12053.84
-   },
-   {
-    "address": "0x0000000000000000000000000000000000000000",
-    "usdc": 11615.13
-   }
-  ]
+  "reconciled_burns": 0,
+  "totals": {},
+  "safe_share_pct": null,
+  "avg_buy_price": null,
+  "usdc_sources": []
  },
  "revenue": {
   "monthly": [],
@@ -173,8 +147,7 @@
    "tx": "0xbacde66c50c4cd218ab08a5375322eafb4a6a515d1776cdfd2c770416f1c589a",
    "method": "execTransaction",
    "kind": "protocol",
-   "sender_label": "Protocol executor (Safe)",
-   "decomposed": false
+   "sender_label": "Protocol executor (Safe)"
   },
   {
    "block": 22997157,
@@ -185,8 +158,7 @@
    "tx": "0xc171d089bcca1e655b306d3815775f941caa1046b1bc4279fffdf37c0b56fd97",
    "method": "execTransaction",
    "kind": "protocol",
-   "sender_label": "Protocol executor (Safe)",
-   "decomposed": false
+   "sender_label": "Protocol executor (Safe)"
   },
   {
    "block": 23060189,
@@ -197,8 +169,7 @@
    "tx": "0xa82cbe4ff464a6ec2a81ef7cf5a36d7149f9b748377b187f27374875b8b8c062",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": false
+   "sender_label": "Protocol executor"
   },
   {
    "block": 23197627,
@@ -209,8 +180,7 @@
    "tx": "0x679304b860f9b7f0f8874e8b2cd98b28b315c06e7fe4df76a42c995a22c226d2",
    "method": "execTransaction",
    "kind": "protocol",
-   "sender_label": "Protocol executor (Safe)",
-   "decomposed": false
+   "sender_label": "Protocol executor (Safe)"
   },
   {
    "block": 23366712,
@@ -232,8 +202,7 @@
    "tx": "0x29ceb26b1a012aca833b7c1620d2895ce99bf02319ae54d6d52b096e2444988c",
    "method": "execTransaction",
    "kind": "protocol",
-   "sender_label": "Protocol executor (Safe)",
-   "decomposed": false
+   "sender_label": "Protocol executor (Safe)"
   },
   {
    "block": 23627122,
@@ -244,8 +213,7 @@
    "tx": "0x95012def19b427e5bad486151c4541100a50991c05fa906b96d58c9291c08cc7",
    "method": "execTransaction",
    "kind": "protocol",
-   "sender_label": "Protocol executor (Safe)",
-   "decomposed": false
+   "sender_label": "Protocol executor (Safe)"
   },
   {
    "block": 23918063,
@@ -256,8 +224,7 @@
    "tx": "0x945a9d5b9baba1e47afa7a9547087a32011add715fe7f792230bae8034961809",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": false
+   "sender_label": "Protocol executor"
   },
   {
    "block": 24061428,
@@ -268,8 +235,7 @@
    "tx": "0xa20af14faac1567097901c31a10f934f9ca2b25d732b3b3405592ded9b9c8240",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": false
+   "sender_label": "Protocol executor"
   },
   {
    "block": 24297657,
@@ -280,11 +246,7 @@
    "tx": "0xbdd3da5da35decd6233b650a44c59d979a7657545a3ca5aef8991e3dd4bdbd7b",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": true,
-   "bought": 3903976.298799,
-   "safe": 0.0,
-   "usdc": 9215.61
+   "sender_label": "Protocol executor"
   },
   {
    "block": 24497934,
@@ -295,8 +257,7 @@
    "tx": "0xd66c0727b3909446c6e4f95f85a324c68f85bb4a3ed3d4520cddf3a73c83d1b5",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": false
+   "sender_label": "Protocol executor"
   },
   {
    "block": 24719648,
@@ -307,11 +268,7 @@
    "tx": "0x142f44031c5b9a6cf08561e638d12d99b01c028fd27254143aa5d1cb79ac5b32",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": true,
-   "bought": 11396809.57065,
-   "safe": 4700044.35482,
-   "usdc": 17668.0
+   "sender_label": "Protocol executor"
   },
   {
    "block": 24942329,
@@ -322,11 +279,7 @@
    "tx": "0x38f7de2ffa967564333e2af34abbd156dffe55641ea27488c8eb04a92c63c274",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": true,
-   "bought": 9531581.746572,
-   "safe": 4866740.31529,
-   "usdc": 16602.57
+   "sender_label": "Protocol executor"
   },
   {
    "block": 25138238,
@@ -337,11 +290,7 @@
    "tx": "0xc868323cdf5dca2a15a50c4256b62859eeb35ecaa8f420089bb497e62b70117e",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": true,
-   "bought": 2937593.792377,
-   "safe": 6555623.676159,
-   "usdc": 5254.73
+   "sender_label": "Protocol executor"
   },
   {
    "block": 25394002,
@@ -352,11 +301,7 @@
    "tx": "0xedd0e9d2025127c04101c3a3e5c250c657c1b386a96b091a92e24843e8912c4d",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": true,
-   "bought": 5979450.09651,
-   "safe": 8367305.859785,
-   "usdc": 7662.15
+   "sender_label": "Protocol executor"
   },
   {
    "block": 25409912,
@@ -378,11 +323,7 @@
    "tx": "0x0cb1cd18d3da9e897f80d68683d80534f7378a5814cef53a586dc76123821ae3",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": true,
-   "bought": 9440454.954936,
-   "safe": 255781.51132,
-   "usdc": 12371.46
+   "sender_label": "Protocol executor"
   },
   {
    "block": 25833535,
@@ -393,11 +334,7 @@
    "tx": "0x80fd678536ab2043d93f10dba08ec029d56b4eac08dbf302543a94d99f0b67c6",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": true,
-   "bought": 15298254.792005,
-   "safe": 1015416.441144,
-   "usdc": 22955.45
+   "sender_label": "Protocol executor"
   },
   {
    "block": 25920765,
@@ -419,11 +356,7 @@
    "tx": "0x1eb7f5682b66b2d58da520a47b42e166f36b57c31c4b92d89942845298d132fd",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": true,
-   "bought": 10247847.775051,
-   "safe": 1134359.981068,
-   "usdc": 18377.94
+   "sender_label": "Protocol executor"
   },
   {
    "block": 26249832,
@@ -445,11 +378,7 @@
    "tx": "0xbb05cf5b6ac7973507e5d5c3be46cd6aa002a58da0bd3aab87513d07f55de2a0",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": true,
-   "bought": 8163160.817242,
-   "safe": 2183902.58503,
-   "usdc": 11449.25
+   "sender_label": "Protocol executor"
   },
   {
    "block": 26546009,
@@ -461,16 +390,7 @@
    "method": "completeWithdrawal",
    "kind": "treasury",
    "sender_label": "Treasury (SlowerWallet)",
-   "timing": {
-    "72": {
-     "completed": "2026-12-03",
-     "initiated": "2026-10-04"
-    },
-    "73": {
-     "completed": "2026-12-03",
-     "initiated": "2026-10-30"
-    }
-   }
+   "timing": null
   },
   {
    "block": 26546009,
@@ -482,16 +402,7 @@
    "method": "completeWithdrawal",
    "kind": "treasury",
    "sender_label": "Treasury (SlowerWallet)",
-   "timing": {
-    "72": {
-     "completed": "2026-12-03",
-     "initiated": "2026-10-04"
-    },
-    "73": {
-     "completed": "2026-12-03",
-     "initiated": "2026-10-30"
-    }
-   }
+   "timing": null
   },
   {
    "block": 26607628,
@@ -502,11 +413,7 @@
    "tx": "0xaabe83b032ee077df0f473222ada4bb9b87e5543c146b0cfb9ee6719591824a9",
    "method": "transfer",
    "kind": "protocol",
-   "sender_label": "Protocol executor",
-   "decomposed": true,
-   "bought": 9081801.849692,
-   "safe": 1262420.023651,
-   "usdc": 10704.44
+   "sender_label": "Protocol executor"
   }
  ]
 }
