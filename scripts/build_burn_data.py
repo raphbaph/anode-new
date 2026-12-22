@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Build burn/data.json behind the /burn/ dashboard on anode.gg.
 
-Sources (all keyless, all verifiable):
-  * Blockscout v2 token-transfer feed for RSR filtered to the burn address.
+Sources (all verifiable):
+  * Ethereum JSON-RPC Transfer logs into the burn address. When
+    ALCHEMY_ETH_RPC_URL is set, Alchemy is tried first via
+    alchemy_getAssetTransfers, then chunked eth_getLogs.
+  * Public Ethereum RPCs as a fallback for the same logs.
+  * Blockscout v2 token-transfer feed, used only if RPC sources fail.
   * The RSR contract for totalSupply.
   * The SlowerWallet for treasury withdrawal timings.
   * Snapshot hub for the burn gauge vote result.
@@ -17,7 +21,7 @@ under which each 1 RSR burned by the protocol also burns 4 treasury RSR. Any
 protocol burn dated after the vote closed should therefore be followed by a
 treasury burn of exactly 4x its size. This script measures that.
 
-Usage:  python3 scripts/build_data.py [--offline]
+Usage:  python3 scripts/build_burn_data.py [--offline]
 """
 
 import json
@@ -55,8 +59,30 @@ PROTOCOL_EXECUTORS = {
 }
 
 BLOCKSCOUT = "https://eth.blockscout.com/api/v2"
-RPC_FALLBACKS = ["https://ethereum-rpc.publicnode.com", "https://eth.merkle.io"]
+RPC_FALLBACKS = [
+    "https://rpc.mevblocker.io",
+    "https://cloudflare-eth.com",
+    "https://ethereum-rpc.publicnode.com",
+    "https://eth.merkle.io",
+]
 SNAPSHOT = "https://hub.snapshot.org/graphql"
+
+# Transfer(address,address,uint256)
+TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+BURN_TOPIC = "0x" + BURN_ADDR.lower().replace("0x", "").rjust(64, "0")
+# Current RSR token deployment on Ethereum mainnet.
+RSR_FROM_BLOCK = 13947046
+# Alchemy free-tier eth_getLogs is capped at 10 blocks, so a full history scan
+# is only practical when a node accepts a wider window.
+MIN_GETLOGS_RANGE = 50
+DEFAULT_GETLOGS_RANGE = 2000
+
+METHOD_SELECTORS = {
+    "a9059cbb": "transfer",
+    "23b872dd": "transferFrom",
+    "6a761202": "execTransaction",
+    "4f0cb5f3": "completeWithdrawal",
+}
 
 GAUGE_MULTIPLE = 4          # High burn
 GAUGE_LABEL = "High burn"
@@ -78,21 +104,67 @@ def get_json(url, tries=4):
     raise RuntimeError(f"fetch failed {url}: {last}")
 
 
-def post_json(url, payload):
+def post_json(url, payload, timeout=45):
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json", "User-Agent": "anode-rsr-burn-dashboard/1.0"},
     )
-    with urllib.request.urlopen(req, timeout=45) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read())
+
+
+def rpc_label(url):
+    """Keep Alchemy credentials out of logs and error messages."""
+    if is_alchemy_url(url):
+        return "ALCHEMY_ETH_RPC_URL"
+    return url
+
+
+def is_alchemy_url(url):
+    host = (url or "").lower()
+    return "alchemy.com" in host or "alchemyapi.io" in host
+
+
+def rpc_urls():
+    urls = []
+    alchemy = (os.environ.get("ALCHEMY_ETH_RPC_URL") or "").strip()
+    if alchemy:
+        urls.append(alchemy)
+    for url in RPC_FALLBACKS:
+        if url not in urls:
+            urls.append(url)
+    return urls
+
+
+def rpc_call(url, method, params, tries=4, timeout=45):
+    last = None
+    payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+    for delay in (0, 1, 3, 6)[:tries]:
+        if delay:
+            time.sleep(delay)
+        try:
+            d = post_json(url, payload, timeout=timeout)
+            if not isinstance(d, dict):
+                raise RuntimeError("non-object JSON-RPC response")
+            if d.get("error"):
+                raise RuntimeError(d["error"])
+            if "result" not in d:
+                raise RuntimeError("JSON-RPC response missing result")
+            return d["result"]
+        except Exception as e:
+            last = e
+            text = str(e).lower()
+            if parse_range_limit(e) is not None or "range" in text or "403" in text or "401" in text:
+                break
+    raise RuntimeError(f"{rpc_label(url)} {method} failed: {last}")
 
 
 def rpc(method, params):
     last = None
-    for url in RPC_FALLBACKS:
+    for url in rpc_urls():
         try:
-            return post_json(url, {"jsonrpc": "2.0", "id": 1, "method": method, "params": params})["result"]
+            return rpc_call(url, method, params)
         except Exception as e:
             last = e
     raise RuntimeError(f"rpc failed: {last}")
@@ -104,8 +176,299 @@ def total_supply():
     return int(res, 16) / 1e18
 
 
-def fetch_burn_transfers():
-    """All RSR transfers into the burn address."""
+def format_ts(unix_ts):
+    return datetime.fromtimestamp(int(unix_ts), tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000000Z")
+
+
+def amount_from_wei(wei):
+    return round(float(wei) / 1e18, 6)
+
+
+def method_from_input(tx_input):
+    selector = (tx_input or "0x")[2:10].lower()
+    return METHOD_SELECTORS.get(selector) or (selector or None)
+
+
+def topic_address(topic):
+    return "0x" + (topic or "")[-40:].lower()
+
+
+def parse_log_index(value):
+    if value is None or value == "":
+        return 0
+    if isinstance(value, int):
+        return value
+    text = str(value)
+    if text.startswith("0x"):
+        return int(text, 16)
+    if text.isdigit():
+        return int(text)
+    if ":log:" in text:
+        tail = text.rsplit(":log:", 1)[-1]
+        if tail.isdigit():
+            return int(tail)
+    return 0
+
+
+def burn_row(block, ts, sender, amount, tx, method, log_index=0):
+    return {
+        "block": block,
+        "ts": ts,
+        "date": (ts or "")[:10],
+        "from": (sender or "").lower(),
+        "amount": amount,
+        "tx": tx,
+        "method": method,
+        "_log_index": log_index,
+    }
+
+
+def sort_burn_rows(rows):
+    # Blockscout lists newest first, so equal timestamps keep the later log first.
+    rows.sort(key=lambda r: (r["ts"] or "", r["block"] or 0, -(r.get("_log_index") or 0)))
+    for r in rows:
+        r.pop("_log_index", None)
+    return rows
+
+
+def parse_range_limit(err):
+    text = str(err).lower()
+    for marker in ("max range: ", "up to a ", "ranges over ", "limited to 0 - ", "limited to "):
+        if marker in text:
+            tail = text.split(marker, 1)[1]
+            digits = ""
+            for ch in tail:
+                if ch.isdigit():
+                    digits += ch
+                elif digits:
+                    break
+            if digits:
+                n = int(digits)
+                if "ranges over " in text:
+                    return max(n - 1, 1)
+                return max(n, 1)
+    return None
+
+
+def fetch_block_timestamp(url, block, cache):
+    if block not in cache:
+        info = rpc_call(url, "eth_getBlockByNumber", [hex(block), False])
+        cache[block] = format_ts(int(info["timestamp"], 16))
+    return cache[block]
+
+
+def fetch_tx_method(url, tx, cache):
+    if tx not in cache:
+        info = rpc_call(url, "eth_getTransactionByHash", [tx])
+        cache[tx] = method_from_input((info or {}).get("input"))
+    return cache[tx]
+
+
+def rows_from_logs(url, logs):
+    block_ts = {}
+    methods = {}
+    rows = []
+    for lg in logs:
+        if (lg.get("address") or "").lower() != RSR.lower():
+            continue
+        topics = lg.get("topics") or []
+        if len(topics) < 3 or topics[0].lower() != TRANSFER_TOPIC or topics[2].lower() != BURN_TOPIC:
+            continue
+        block = int(lg["blockNumber"], 16)
+        tx = lg["transactionHash"]
+        rows.append(
+            burn_row(
+                block,
+                fetch_block_timestamp(url, block, block_ts),
+                topic_address(topics[1]),
+                amount_from_wei(int(lg.get("data") or "0x0", 16)),
+                tx,
+                fetch_tx_method(url, tx, methods),
+                parse_log_index(lg.get("logIndex")),
+            )
+        )
+    return sort_burn_rows(rows)
+
+
+def fetch_burn_transfers_alchemy(url):
+    """Alchemy Transfers API: one paginated query instead of a full log scan."""
+    transfers = []
+    page_key = None
+    while True:
+        params = {
+            "fromBlock": "0x0",
+            "toBlock": "latest",
+            "toAddress": BURN_ADDR,
+            "contractAddresses": [RSR],
+            "category": ["erc20"],
+            "withMetadata": True,
+            "excludeZeroValue": False,
+            "maxCount": "0x3e8",
+            "order": "asc",
+        }
+        if page_key:
+            params["pageKey"] = page_key
+        result = rpc_call(url, "alchemy_getAssetTransfers", [params]) or {}
+        transfers.extend(result.get("transfers") or [])
+        page_key = result.get("pageKey")
+        if not page_key:
+            break
+
+    block_ts = {}
+    methods = {}
+    rows = []
+    for item in transfers:
+        token = ((item.get("rawContract") or {}).get("address") or "").lower()
+        if token and token != RSR.lower():
+            continue
+        if (item.get("to") or "").lower() != BURN_ADDR.lower():
+            continue
+        raw = (item.get("rawContract") or {}).get("value") or "0x0"
+        wei = int(raw, 16) if isinstance(raw, str) else int(raw)
+        block = int(item["blockNum"], 16) if isinstance(item.get("blockNum"), str) else int(item["blockNum"])
+        tx = item.get("hash")
+        ts = None
+        meta_ts = ((item.get("metadata") or {}).get("blockTimestamp") or "").strip()
+        if meta_ts:
+            try:
+                parsed = datetime.fromisoformat(meta_ts.replace("Z", "+00:00"))
+                ts = parsed.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000000Z")
+            except Exception:
+                ts = None
+        if not ts:
+            ts = fetch_block_timestamp(url, block, block_ts)
+        log_index = parse_log_index(item.get("uniqueId"))
+        if not log_index:
+            log_index = fetch_burn_log_index(url, tx, methods)
+        rows.append(
+            burn_row(
+                block,
+                ts,
+                item.get("from"),
+                amount_from_wei(wei),
+                tx,
+                fetch_tx_method(url, tx, methods),
+                log_index,
+            )
+        )
+    if not rows:
+        raise RuntimeError("alchemy_getAssetTransfers returned no RSR burns")
+    return sort_burn_rows(rows)
+
+
+def fetch_burn_log_index(url, tx, cache):
+    key = ("log", tx)
+    if key not in cache:
+        receipt = rpc_call(url, "eth_getTransactionReceipt", [tx]) or {}
+        idx = 0
+        for lg in receipt.get("logs") or []:
+            topics = lg.get("topics") or []
+            if (
+                (lg.get("address") or "").lower() == RSR.lower()
+                and len(topics) >= 3
+                and topics[0].lower() == TRANSFER_TOPIC
+                and topics[2].lower() == BURN_TOPIC
+            ):
+                idx = parse_log_index(lg.get("logIndex"))
+                break
+        cache[key] = idx
+    return cache[key]
+
+
+def fetch_getlogs_chunk(url, start, end):
+    last = None
+    for attempt, delay in enumerate((0, 1, 2), 1):
+        if delay:
+            time.sleep(delay)
+        try:
+            return rpc_call(
+                url,
+                "eth_getLogs",
+                [{
+                    "fromBlock": hex(start),
+                    "toBlock": hex(end),
+                    "address": RSR,
+                    "topics": [TRANSFER_TOPIC, None, BURN_TOPIC],
+                }],
+                tries=1,
+                timeout=20,
+            ) or []
+        except Exception as e:
+            last = e
+            text = str(e).lower()
+            if parse_range_limit(e) is not None or "range" in text or "403" in text or "401" in text:
+                raise
+            if ("timed out" in text or "timeout" in text) and start != end:
+                raise
+            if attempt == 3:
+                raise
+    raise last
+
+
+def fetch_burn_transfers_getlogs(url):
+    """Chunked eth_getLogs scan that shrinks the window when a node rejects the range."""
+    latest = int(rpc_call(url, "eth_blockNumber", []), 16)
+    start = RSR_FROM_BLOCK
+    chunk = DEFAULT_GETLOGS_RANGE
+    logs = []
+    scanned = 0
+    while start <= latest:
+        end = min(start + chunk - 1, latest)
+        try:
+            batch = fetch_getlogs_chunk(url, start, end)
+        except Exception as e:
+            text = str(e).lower()
+            limit = parse_range_limit(e)
+            range_like = limit is not None or "range" in text or "too large" in text
+            timeout_like = "timed out" in text or "timeout" in text
+            if range_like and limit and limit < chunk:
+                chunk = limit
+                if chunk < MIN_GETLOGS_RANGE and (latest - RSR_FROM_BLOCK) > 100000:
+                    raise RuntimeError(
+                        f"{rpc_label(url)} eth_getLogs range {chunk} is too small for a history scan"
+                    )
+                continue
+            if (range_like or timeout_like) and chunk > MIN_GETLOGS_RANGE:
+                chunk = max(chunk // 2, MIN_GETLOGS_RANGE)
+                continue
+            raise
+        logs.extend(batch)
+        scanned += 1
+        if scanned == 1 or scanned % 100 == 0 or end == latest:
+            print(
+                f"  {rpc_label(url)} eth_getLogs {start}-{end} chunk={chunk} burns={len(logs)}",
+                file=sys.stderr,
+            )
+        start = end + 1
+    if not logs:
+        raise RuntimeError(f"{rpc_label(url)} eth_getLogs returned no RSR burns")
+    return rows_from_logs(url, logs)
+
+
+def fetch_burn_transfers_rpc():
+    """RSR Transfer logs into the burn address, preferring Alchemy when configured."""
+    errors = []
+    for url in rpc_urls():
+        if is_alchemy_url(url):
+            try:
+                rows = fetch_burn_transfers_alchemy(url)
+                print(f"  burn transfers from {rpc_label(url)} alchemy_getAssetTransfers: {len(rows)}", file=sys.stderr)
+                return rows
+            except Exception as e:
+                errors.append(f"{rpc_label(url)} alchemy_getAssetTransfers: {e}")
+                print(f"warning: {errors[-1]}", file=sys.stderr)
+        try:
+            rows = fetch_burn_transfers_getlogs(url)
+            print(f"  burn transfers from {rpc_label(url)} eth_getLogs: {len(rows)}", file=sys.stderr)
+            return rows
+        except Exception as e:
+            errors.append(f"{rpc_label(url)} eth_getLogs: {e}")
+            print(f"warning: {errors[-1]}", file=sys.stderr)
+    raise RuntimeError("rpc burn transfer fetch failed: " + "; ".join(errors))
+
+
+def fetch_burn_transfers_blockscout():
+    """All RSR transfers into the burn address, from Blockscout."""
     url = f"{BLOCKSCOUT}/addresses/{BURN_ADDR}/token-transfers?token={RSR}"
     d = get_json(url)
     if d.get("next_page_params"):
@@ -125,7 +488,26 @@ def fetch_burn_transfers():
             }
         )
     rows.sort(key=lambda r: (r["ts"] or "", r["block"] or 0))
+    if not rows:
+        raise RuntimeError("blockscout returned no RSR burns")
     return rows
+
+
+def fetch_burn_transfers():
+    """All RSR transfers into the burn address."""
+    errors = []
+    try:
+        return fetch_burn_transfers_rpc()
+    except Exception as e:
+        errors.append(str(e))
+        print(f"warning: RPC burn transfer fetch failed ({e}); trying Blockscout", file=sys.stderr)
+    try:
+        rows = fetch_burn_transfers_blockscout()
+        print(f"  burn transfers from Blockscout: {len(rows)}", file=sys.stderr)
+        return rows
+    except Exception as e:
+        errors.append(f"blockscout: {e}")
+    raise RuntimeError("all burn transfer sources failed: " + "; ".join(errors))
 
 
 def classify(rows):
@@ -457,7 +839,15 @@ def main():
     if offline and os.path.exists(os.path.join(CACHE, "burns.json")):
         burns = json.load(open(os.path.join(CACHE, "burns.json")))
     else:
-        burns = classify(fetch_burn_transfers())
+        try:
+            burns = classify(fetch_burn_transfers())
+        except Exception as e:
+            print(f"error: could not refresh burn transfers ({e})", file=sys.stderr)
+            if os.path.exists(OUT):
+                print(f"preserving existing {OUT}; leaving it unchanged", file=sys.stderr)
+            else:
+                print(f"{OUT} is missing and could not be rebuilt", file=sys.stderr)
+            sys.exit(1)
         json.dump(burns, open(os.path.join(CACHE, "burns.json"), "w"), indent=1)
 
     gau = fetch_gauge_vote()

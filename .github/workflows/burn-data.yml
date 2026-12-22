@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build data.json from chain
+        env:
+          ALCHEMY_ETH_RPC_URL: ${{ secrets.ALCHEMY_ETH_RPC_URL }}
         run: python3 scripts/build_burn_data.py
 
       - name: Commit if the numbers moved
