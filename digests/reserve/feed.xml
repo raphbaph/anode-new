@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-23</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-23/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-23/</guid>
+      <pubDate>Wed, 23 Dec 2026 09:40:00 +0000</pubDate>
+      <description>sagix.io posts an RFC proposing the January 5, 2027 rebalance of ixEDEL back to its fixed mix, shifting within the USD yield share from steakUSDC to USDY.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-22</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-22/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-22/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-23/</guid>
       <pubDate>Mon, 23 Nov 2026 09:40:00 +0000</pubDate>
       <description>The eUSD Revenue Share Programme update moved from RFC to IP and its onchain governance flow completed; discussion continued on eUSD staking fees and an open financial marketplace.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-22</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-22/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-22/</guid>
-      <pubDate>Sun, 22 Nov 2026 09:40:00 +0000</pubDate>
-      <description>Voting is live for CMC20 and ixEdel retirements; eUSD revenue share clarification pending; one unverified new topic posted.</description>
     </item>
   </channel>
 </rss>
