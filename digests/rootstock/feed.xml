@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-12-24</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-12-24/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-24/</guid>
+      <pubDate>Thu, 24 Dec 2026 09:40:00 +0000</pubDate>
+      <description>A delegate reported a For vote on BitChill&#x27;s Milestone 2 onchain proposal, Axia asked for updated deliverables, and the Winks.fun grant thread continued.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-23</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-23/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-23/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-20/</guid>
       <pubDate>Fri, 20 Nov 2026 09:40:00 +0000</pubDate>
       <description>Discussion on four grant threads including the BitChill V2 relaunch, a SwaptoX milestone review, and a resubmitted delegate compensation vote for October 2026.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-11-19</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-11-19/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-19/</guid>
-      <pubDate>Thu, 19 Nov 2026 09:40:00 +0000</pubDate>
-      <description>Four existing grant threads saw updates: a BitChill Q&amp;A, RPC testing design feedback, the SwaptoX Milestone review, and an endorsement in the application guidelines thread. No new topics.</description>
     </item>
   </channel>
 </rss>

@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-24</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-24/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-24/</guid>
+      <pubDate>Thu, 24 Dec 2026 09:40:00 +0000</pubDate>
+      <description>A supporting reply on the ixEDEL January 2027 rebalance RFC endorses the moves and calls for a stronger adoption strategy with Reserve and UGLYCASH.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-23</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-23/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-23/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-24/</guid>
       <pubDate>Tue, 24 Nov 2026 09:40:00 +0000</pubDate>
       <description>Replies continued on the eUSD revenue share IP and the BGCI and DGI deprecation RFCs, with liquidity questions raised on both wind-downs.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-23</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-23/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-23/</guid>
-      <pubDate>Mon, 23 Nov 2026 09:40:00 +0000</pubDate>
-      <description>The eUSD Revenue Share Programme update moved from RFC to IP and its onchain governance flow completed; discussion continued on eUSD staking fees and an open financial marketplace.</description>
     </item>
   </channel>
 </rss>
