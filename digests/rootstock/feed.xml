@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-12-25</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-12-25/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-25/</guid>
+      <pubDate>Fri, 25 Dec 2026 09:40:00 +0000</pubDate>
+      <description>BitChill confirms M2 audit deliverables met; delegate Axia votes FOR on Milestone 2 of the 2611 grant.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-24</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-24/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-24/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-21/</guid>
       <pubDate>Sat, 21 Nov 2026 09:40:00 +0000</pubDate>
       <description>The 1delta grant proposal (2608) passed the offchain stage and is moving to an onchain vote, with a community AMA set for 24 November.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-11-20</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-11-20/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-20/</guid>
-      <pubDate>Fri, 20 Nov 2026 09:40:00 +0000</pubDate>
-      <description>Discussion on four grant threads including the BitChill V2 relaunch, a SwaptoX milestone review, and a resubmitted delegate compensation vote for October 2026.</description>
     </item>
   </channel>
 </rss>
