@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-27</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-27/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-27/</guid>
+      <pubDate>Sun, 27 Dec 2026 09:40:00 +0000</pubDate>
+      <description>No new topics or posts on the Reserve forum in this window.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-26</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-26/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-26/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-27/</guid>
       <pubDate>Fri, 27 Nov 2026 09:40:00 +0000</pubDate>
       <description>New DTF deprecation tracker aggregates 2026 wind-downs and open votes; ABX IP outdated copy flagged; UglyCash revenue share address clarified; UGLYCASH eUSD migration details.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-26</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-26/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-26/</guid>
-      <pubDate>Thu, 26 Nov 2026 09:40:00 +0000</pubDate>
-      <description>No new topics. ABX proposal-spam upgrade executed; rebalancing polls opened for CLX, DFX, BGCI and DGI deprecations; eUSD revenue share threads updated.</description>
     </item>
   </channel>
 </rss>
