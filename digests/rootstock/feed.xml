@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-12-28</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-12-28/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-28/</guid>
+      <pubDate>Mon, 28 Dec 2026 09:40:00 +0000</pubDate>
+      <description>One new delegate thread, delegate voting on BitChill Milestone 2, and community commentary on RPCDrift in the reporting window.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-26</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-26/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-26/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-23/</guid>
       <pubDate>Mon, 23 Nov 2026 09:40:00 +0000</pubDate>
       <description>No new topics; three existing grant threads updated in Grants and Incentives and a delegate vote recorded on the compensation resubmission.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-11-22</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-11-22/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-22/</guid>
-      <pubDate>Sun, 22 Nov 2026 09:40:00 +0000</pubDate>
-      <description>Two existing grants updated in Grants and Incentives, with no new proposals or topics.</description>
     </item>
   </channel>
 </rss>
