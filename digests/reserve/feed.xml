@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-29</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-29/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-29/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:40:00 +0000</pubDate>
+      <description>New RFC in Ideas and suggestions proposing a public influencer leaderboard that simulates DTFs to rank KOL calls, with a path to turning top calls into real DTFs.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-27</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-27/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-27/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-28/</guid>
       <pubDate>Sat, 28 Nov 2026 09:40:00 +0000</pubDate>
       <description>The CMC20 and ixEdel retirement proposals were executed, completing the 1.1.0 optimistic governance upgrade, and stakers can now unstake from the old vaults.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-27</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-27/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-27/</guid>
-      <pubDate>Fri, 27 Nov 2026 09:40:00 +0000</pubDate>
-      <description>New DTF deprecation tracker aggregates 2026 wind-downs and open votes; ABX IP outdated copy flagged; UglyCash revenue share address clarified; UGLYCASH eUSD migration details.</description>
     </item>
   </channel>
 </rss>

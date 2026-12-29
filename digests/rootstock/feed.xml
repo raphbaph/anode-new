@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-12-29</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-12-29/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-29/</guid>
+      <pubDate>Tue, 29 Dec 2026 09:40:00 +0000</pubDate>
+      <description>No new proposal; delegate ChronoTrigger votes FOR on BitChill Milestone 2, asks for a record update on Kleros Foresight, and flags V2 demand on BitChill.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-28</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-28/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-28/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-24/</guid>
       <pubDate>Tue, 24 Nov 2026 09:40:00 +0000</pubDate>
       <description>No new topics; four existing grant threads updated as grantees answered reviewer and delegate questions on BitChill, Predge, SwaptoX and the Winks.fun milestone guidance.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-11-23</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-11-23/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-23/</guid>
-      <pubDate>Mon, 23 Nov 2026 09:40:00 +0000</pubDate>
-      <description>No new topics; three existing grant threads updated in Grants and Incentives and a delegate vote recorded on the compensation resubmission.</description>
     </item>
   </channel>
 </rss>
