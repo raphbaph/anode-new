@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-30</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-30/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-30/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:40:00 +0000</pubDate>
+      <description>The influencer leaderboard RFC received its first replies, a question on cost and milestones from 0xJMG and a supportive comment from Raphael_Anode on the difficulty of simulating trading costs.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-29</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-29/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-29/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-29/</guid>
       <pubDate>Sun, 29 Nov 2026 09:40:00 +0000</pubDate>
       <description>No proposals or RFCs this window. One off-topic topic and post added in Uncategorized; no governance activity.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-28</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-28/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-28/</guid>
-      <pubDate>Sat, 28 Nov 2026 09:40:00 +0000</pubDate>
-      <description>The CMC20 and ixEdel retirement proposals were executed, completing the 1.1.0 optimistic governance upgrade, and stakers can now unstake from the old vaults.</description>
     </item>
   </channel>
 </rss>

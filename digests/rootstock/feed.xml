@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2026-12-30</title>
+      <link>https://www.anode.gg/digests/rootstock/2026-12-30/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-30/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:40:00 +0000</pubDate>
+      <description>No new topics or proposals; activity centered on the 2608 1delta audit follow-up, a Tané AGAINST vote on BitChill M2, and Winks.fun and Kleros thread exchanges.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-29</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-29/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-29/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-25/</guid>
       <pubDate>Wed, 25 Nov 2026 09:40:00 +0000</pubDate>
       <description>Winks.fun Milestone 3 initial tranche passed the delegate vote; SwaptoX moves ahead under updated guidelines; Andromeda closes its M1 pilot without payment.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-11-24</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-11-24/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-24/</guid>
-      <pubDate>Tue, 24 Nov 2026 09:40:00 +0000</pubDate>
-      <description>No new topics; four existing grant threads updated as grantees answered reviewer and delegate questions on BitChill, Predge, SwaptoX and the Winks.fun milestone guidance.</description>
     </item>
   </channel>
 </rss>
