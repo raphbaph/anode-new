@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30 14:39 UTC",
+ "generated_at": "2026-12-31 14:51 UTC",
  "token": {
   "symbol": "RSR",
   "address": "0x320623b8e4ff03373931769a31fc52a4e78b5d70",
@@ -32,27 +32,27 @@
   "reset": "Quarterly, after the quarterly report and community call"
  },
  "totals": {
-  "all": 243628131.7561,
-  "protocol": 156704795.266899,
+  "all": 249617286.412777,
+  "protocol": 162693949.923576,
   "treasury": 86917084.0244,
   "other": 6252.464801
  },
  "supply": {
-  "burned_pct_of_total": 0.2436,
-  "burned_pct_ex_treasury": 0.1567
+  "burned_pct_of_total": 0.2496,
+  "burned_pct_ex_treasury": 0.1627
  },
  "policy": {
-  "expected_treasury_since_start": 128293972.126944,
+  "expected_treasury_since_start": 152250590.753652,
   "actual_treasury_since_start": 86917084.0244,
-  "shortfall": 41376888.102544,
-  "compliance_pct": 67.75,
-  "protocol_burns_since_start": 3,
+  "shortfall": 65333506.729252,
+  "compliance_pct": 57.09,
+  "protocol_burns_since_start": 4,
   "treasury_burns_since_start": 2
  },
  "cadence": {
-  "median_gap_days": 31.5,
-  "last_protocol_burn": "2026-12-11",
-  "next_expected": "2027-01-11",
+  "median_gap_days": 31,
+  "last_protocol_burn": "2026-12-31",
+  "next_expected": "2027-01-31",
   "overdue_days": null
  },
  "compliance": [
@@ -85,6 +85,18 @@
    "protocol_amount": 10344221.873344,
    "protocol_tx": "0xaabe83b032ee077df0f473222ada4bb9b87e5543c146b0cfb9ee6719591824a9",
    "expected_treasury": 41376887.493376,
+   "actual_treasury": null,
+   "treasury_date": null,
+   "treasury_tx": null,
+   "delta": null,
+   "days_protocol_to_treasury": null,
+   "status": "missing"
+  },
+  {
+   "protocol_date": "2026-12-31",
+   "protocol_amount": 5989154.656677,
+   "protocol_tx": "0x5dceda4594bebf451ab023a2553340d7417a9ce9d8e0ae6fee92daf6ec85a3e5",
+   "expected_treasury": 23956618.626708,
    "actual_treasury": null,
    "treasury_date": null,
    "treasury_tx": null,
@@ -411,6 +423,17 @@
    "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
    "amount": 10344221.873344,
    "tx": "0xaabe83b032ee077df0f473222ada4bb9b87e5543c146b0cfb9ee6719591824a9",
+   "method": "transfer",
+   "kind": "protocol",
+   "sender_label": "Protocol executor"
+  },
+  {
+   "block": 26750352,
+   "ts": "2026-12-31T12:46:35.000000Z",
+   "date": "2026-12-31",
+   "from": "0x870fbd1ac1f5ffaf69217668054857c070216b2d",
+   "amount": 5989154.656677,
+   "tx": "0x5dceda4594bebf451ab023a2553340d7417a9ce9d8e0ae6fee92daf6ec85a3e5",
    "method": "transfer",
    "kind": "protocol",
    "sender_label": "Protocol executor"
