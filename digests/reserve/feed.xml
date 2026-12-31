@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/reserve/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Reserve Protocol governance digest: 2026-12-31</title>
+      <link>https://www.anode.gg/digests/reserve/2026-12-31/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-31/</guid>
+      <pubDate>Thu, 31 Dec 2026 09:40:00 +0000</pubDate>
+      <description>No new topics or proposals this window; the influencer leaderboard RFC gained one supportive but cautious reply from Sixty on KOL incentive misalignment.</description>
+    </item>
+    <item>
       <title>Reserve Protocol governance digest: 2026-12-30</title>
       <link>https://www.anode.gg/digests/reserve/2026-12-30/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-12-30/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-30/</guid>
       <pubDate>Mon, 30 Nov 2026 09:40:00 +0000</pubDate>
       <description>No new topics or posts on the Reserve Protocol forum in this window.</description>
-    </item>
-    <item>
-      <title>Reserve Protocol governance digest: 2026-11-29</title>
-      <link>https://www.anode.gg/digests/reserve/2026-11-29/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/reserve/2026-11-29/</guid>
-      <pubDate>Sun, 29 Nov 2026 09:40:00 +0000</pubDate>
-      <description>No proposals or RFCs this window. One off-topic topic and post added in Uncategorized; no governance activity.</description>
     </item>
   </channel>
 </rss>
