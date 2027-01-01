@@ -1,0 +1,118 @@
+# Anode Research (Full Reference)
+
+> Anode Research designs decision systems, audits on-chain governance, and operates inside live DAOs as a delegate, facilitator, and tool builder.
+
+Canonical website: https://www.anode.gg/
+Concise index: https://www.anode.gg/llms.txt
+Contact: hello@anode.gg
+
+## What Anode Research does
+
+Anode Research works on governance, incentives, and on-chain coordination for protocols, DAOs, and networked organizations that cannot rely on command and control. Unlike theory-only consultancies, Anode operates inside live protocols every day as an active delegate, governance facilitator, guardian multisig signer, and builder of deterministic on-chain audit tools.
+
+### Three engagement shapes
+
+1. **Governance facilitation and delegation**: Forum triage, proposal review, delegate program design, and active on-chain representation.
+2. **Mechanism and incentive design**: Economic modeling, revenue-share analysis, grant frameworks, and voting-system simulation.
+3. **On-chain audit and monitoring tools**: Static dashboards, deterministic contract watchers, timelock alerts, and public accountability pages.
+
+### Method: Observe, Model, Design, Test and adapt
+
+1. **Observe the system**: Trace the actors, decisions, incentives, and information already in motion.
+2. **Model the behavior**: Ask what each participant knows, wants, can afford, and will rationally do.
+3. **Design the mechanism**: Define the roles, rules, rewards, and feedback that turn intent into action.
+4. **Test and adapt**: Probe failure modes, measure real behavior, and revise before the metric becomes the target.
+
+## Active protocol mandates (2027)
+
+- **Reserve Protocol**: Governance facilitator and active delegate. Public forum profile: https://forum.reserve.org/u/raphael_anode/summary. Live audit tool: https://www.anode.gg/burn/. Daily forum digest: https://www.anode.gg/digests/reserve/.
+- **Rootstock Collective**: Active delegate and grant oversight. Public forum profile: https://gov.rootstockcollective.xyz/u/raphael_anode/summary. Live delegate monitor: https://www.anode.gg/collective/. Daily forum digest: https://www.anode.gg/digests/rootstock/.
+- **Compound**: Active delegate. Delegate platform thread: https://www.comp.xyz/t/8084. Forum profile: https://www.comp.xyz/u/raphael_anode/summary. On-chain delegate profile: https://cactushq.xyz/gov/compound/delegate/0x40fb5092157a04a3c7624aaed9462e6da3c54757.
+- **RARI DAO**: Active delegate (~26.4K veRARI, 2nd largest delegate). On-chain delegate profile: https://cactushq.xyz/gov/rari-foundation/delegate/0xecc2a9240268bc7a26386ecb49e1befca2706ac9.
+- **Summer DAO**: Guardian multisig signer on Base.
+
+## Official profiles
+
+- X: https://x.com/anode_gg
+- LinkedIn: https://www.linkedin.com/company/anode-research/
+- Compound delegate profile: https://cactushq.xyz/gov/compound/delegate/0x40fb5092157a04a3c7624aaed9462e6da3c54757
+- RARI DAO delegate profile: https://cactushq.xyz/gov/rari-foundation/delegate/0xecc2a9240268bc7a26386ecb49e1befca2706ac9
+- Compound forum: https://www.comp.xyz/u/raphael_anode/summary
+- Reserve forum: https://forum.reserve.org/u/raphael_anode/summary
+- Rootstock Collective forum: https://gov.rootstockcollective.xyz/u/raphael_anode/summary
+
+## Primary research and frameworks
+
+### 1. Comparative Governance Study (Research Brief 001, July 2026)
+
+URL: https://www.anode.gg/research/comparative-governance/
+
+- **Scope**: 59K forum posts analyzed across 15 DAOs, with 4.8K governance threads mapped across the full decision cycle (signal, framing, deliberation, decision, implementation, and feedback).
+- **Core thesis**: More voices do not guarantee better decisions. Collective intelligence only works when a system knows what to ask of whom, when to ask it, and how to turn a signal into action.
+- **Key structural findings**:
+  - Attention is scarce and expertise is uneven; requiring broad participation on every operational decision creates attention debt without improving judgment.
+  - Formal voting authority frequently diverges from practical influence (framing, triage, and execution).
+  - Every reward changes behavior; token and delegate incentives must be stress-tested against gaming before the proxy metric replaces the actual goal.
+
+### 2. The DAO Delegation Handbook (Handbook 002, V2 / September 2026)
+
+URL: https://www.anode.gg/research/dao-delegation-handbook/
+PDF: https://www.anode.gg/assets/anode-dao-delegation-handbook-h002-2026.pdf
+Author: Enrique Alles Fernandez (Anode Research), 71 pages.
+
+- **Core model (5-layer delegation framework)**: Delegation is an authority relationship defined across five layers:
+  1. **Authority source**: Who grants power and why delegation is needed.
+  2. **Scope**: What exact decisions or resources are being delegated.
+  3. **Discretion**: How much independent judgment the delegate can exercise versus binding mandates.
+  4. **Execution**: How delegated decisions are carried out on-chain or operationally.
+  5. **Revocation**: Whether and how delegated power can actually be withdrawn when alignment breaks.
+- **Topics covered**: Token delegation, DReps, validators, expert councils, stewards, delegate compensation ("Who pays for governance?"), institutional custody workflows, AI-assisted governance ("Delegation after AI"), when not to delegate, and the Delegation Architecture Canvas.
+
+### 3. eUSD Economics Lab (Anode x Reserve)
+
+URL: https://www.anode.gg/research/eusd-economics-lab/
+
+- Interactive mechanism-design simulator comparing three revenue-sharing rules for Reserve's eUSD (current revenue share, a fixed take rate, and an overcollateralization-responsive rule) across 17 historical balance snapshots, editable scenarios, RSR market pricing, and CSV export.
+
+## Live on-chain tools and datasets
+
+### 1. RSR Burn Dashboard (Ethereum mainnet)
+
+URL: https://www.anode.gg/burn/
+JSON dataset: https://www.anode.gg/burn/data.json
+
+- Audits every transfer of Reserve Rights (RSR, `0x320623b8e4ff03373931769a31fc52a4e78b5d70`) to the dead address (`0x000000000000000000000000000000000000dEaD`) on Ethereum mainnet.
+- Classifies burns by sender (protocol revenue burns vs treasury burns vs other), reconciles them against the Reserve 4x burn gauge policy and SlowerWallet timelocks, and tracks execution punctuality. Updated daily.
+
+### 2. Rootstock Collective Delegate Monitor
+
+URL: https://www.anode.gg/collective/
+
+- Tracks voting participation and forum activity of compensated delegates in Rootstock Collective continuously.
+
+### 3. Weighted Instant Runoff Voting (IRV) Simulator
+
+URL: https://www.anode.gg/simulators/irv/
+
+- Browser-based simulator demonstrating weighted ranked-choice voting with live eliminations and vote transfers.
+
+### 4. Daily Governance Digests (with RSS)
+
+- Hub: https://www.anode.gg/digests/
+- Reserve Protocol daily digest: https://www.anode.gg/digests/reserve/ (RSS: https://www.anode.gg/digests/reserve/feed.xml)
+- Rootstock Collective daily digest: https://www.anode.gg/digests/rootstock/ (RSS: https://www.anode.gg/digests/rootstock/feed.xml)
+- Neutral, plain-text daily summaries of public forum activity with full dated archives.
+
+## Frequently asked questions about DAO governance and Anode
+
+**What does a DAO governance firm like Anode Research do?**
+Anode Research designs decision systems, delegate programs, and incentive mechanisms for DAOs and protocols, audits on-chain governance execution, and operates directly inside live protocols as a delegate, facilitator, and guardian signer.
+
+**Why does DAO delegation often fail?**
+Delegation fails when protocols copy token-voting defaults without specifying scope, discretion, compensation, and credible revocation. When attention is unpaid or metrics reward vote count over judgment, participation concentrates or turns performative.
+
+**How should DAOs pay delegates without rewarding metric gaming?**
+Delegate compensation works best when it links pay to observable stewardship (attendance, written rationale, proposal triage, and domain review) while keeping safeguards against rubber-stamping, collusion, and proxy-metric optimization.
+
+**How can a protocol or foundation work with Anode Research?**
+Teams contact hello@anode.gg for three core engagements: governance facilitation and active delegation, mechanism and incentive design, or deterministic on-chain audit and monitoring tools.

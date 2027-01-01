@@ -14,14 +14,23 @@ Anode helps groups turn many perspectives into coherent action. Its practice com
 ## Primary page
 
 - [Anode | Governance, incentives, and on-chain coordination](https://www.anode.gg/): An overview of Anode's thesis, active protocol mandates, practice, research record, live tools, and method.
+- [Full LLM reference](https://www.anode.gg/llms-full.txt): Single-file plain-text reference with Anode's frameworks, empirical findings, active mandates, live datasets, and FAQs.
 
 ## Active mandates
 
-- Reserve Protocol: Governance facilitator and delegate.
-- Rootstock Collective: Delegate and grant oversight.
-- Compound: Active delegate (https://www.comp.xyz/t/8084).
-- RARI DAO: Delegate (~26.4K veRARI).
+- Reserve Protocol: Governance facilitator and delegate (https://forum.reserve.org/u/raphael_anode/summary).
+- Rootstock Collective: Delegate and grant oversight (https://gov.rootstockcollective.xyz/u/raphael_anode/summary).
+- Compound: Active delegate (https://www.comp.xyz/t/8084, https://cactushq.xyz/gov/compound/delegate/0x40fb5092157a04a3c7624aaed9462e6da3c54757).
+- RARI DAO: Delegate (~26.4K veRARI, https://cactushq.xyz/gov/rari-foundation/delegate/0xecc2a9240268bc7a26386ecb49e1befca2706ac9).
 - Summer DAO: Guardian multisig signer on Base.
+
+## Official profiles
+
+- X: https://x.com/anode_gg
+- LinkedIn: https://www.linkedin.com/company/anode-research/
+- Compound forum: https://www.comp.xyz/u/raphael_anode/summary
+- Reserve forum: https://forum.reserve.org/u/raphael_anode/summary
+- Rootstock Collective forum: https://gov.rootstockcollective.xyz/u/raphael_anode/summary
 
 ## Practice pages
 

@@ -40,8 +40,24 @@
             "name": "RSR burn dashboard | Anode",
             "description": "Every RSR burn on Ethereum mainnet, classified by sender, checked against the Reserve burn gauge rule and measured for punctuality.",
             "isPartOf": { "@id": "https://www.anode.gg/#website" },
-            "about": { "@id": "https://www.anode.gg/#organization" },
+            "about": { "@id": "https://www.anode.gg/burn/#dataset" },
+            "dateModified": "2026-12-31",
             "inLanguage": "en"
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://www.anode.gg/burn/#dataset",
+            "name": "Ethereum Mainnet RSR Burn Audit Dataset",
+            "description": "Every Reserve Rights (RSR) transfer to 0x000000000000000000000000000000000000dEaD on Ethereum mainnet, classified by sender (protocol, treasury, other), reconciled against the Reserve 4x burn gauge policy, and measured for execution punctuality.",
+            "url": "https://www.anode.gg/burn/",
+            "creator": { "@id": "https://www.anode.gg/#organization" },
+            "keywords": ["Reserve Protocol", "RSR", "token burn", "on-chain governance audit", "Ethereum mainnet"],
+            "isAccessibleForFree": true,
+            "distribution": {
+              "@type": "DataDownload",
+              "encodingFormat": "application/json",
+              "contentUrl": "https://www.anode.gg/burn/data.json"
+            }
           },
           {
             "@type": "BreadcrumbList",

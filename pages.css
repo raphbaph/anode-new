@@ -185,3 +185,12 @@
 }
 .handbook-hero { color: var(--paper); }
 .handbook-body .site-header { color: var(--paper); }
+
+/* Direct-answer FAQ blocks and About mandate list */
+.faq-list { border-top: 1px solid var(--line-dark); margin: 28px 0 42px; }
+.faq-item { border-bottom: 1px solid var(--line-dark); padding: 22px 0; }
+.faq-item dt { color: var(--ink); font-size: 19px; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; margin: 0 0 10px; }
+.faq-item dd { color: #5e655f; font-size: 15px; line-height: 1.55; margin: 0; }
+.about-profiles { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; }
+.about-profiles a { border-bottom: 1px solid var(--ink); font: 11px var(--mono); letter-spacing: .1em; padding-bottom: 5px; text-transform: uppercase; }
+.about-profiles a:hover { border-color: var(--orange); color: var(--orange); }

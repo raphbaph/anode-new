@@ -39,8 +39,38 @@
             "name": "Decision systems | Anode",
             "isPartOf": { "@id": "https://www.anode.gg/#website" },
             "about": { "@id": "https://www.anode.gg/decision-systems/#service" },
-            "dateModified": "2026-07-13",
+            "dateModified": "2027-01-01",
             "inLanguage": "en"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.anode.gg/decision-systems/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why does DAO delegation fail in practice?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "DAO delegation fails when protocols copy token-voting defaults without defining scope, discretion, compensation, and credible revocation. When attention is unpaid or metrics reward vote count over judgment, power concentrates or turns performative."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the five layers of DAO delegation architecture?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Anode's DAO Delegation Handbook, delegation is modeled across five layers: authority source (who grants power), scope (what decisions are covered), discretion (how much judgment the delegate holds), execution (how decisions take effect), and revocation (how power can be withdrawn)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When should a DAO not use token-holder voting?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Broad token voting performs poorly on high-frequency operational calls, technical parameter tuning, and reversible experiments where few holders have context. Those decisions work better under bounded mandates, expert councils, or optimistic escalation with veto rights."
+                }
+              }
+            ]
           },
           {
             "@type": "BreadcrumbList",
@@ -110,7 +140,13 @@
               <h3>Typical outputs</h3>
               <p>Engagements can produce a decision-rights map, delegation and escalation rules, role charters, proposal and review workflows, voting or consent criteria, and a measurement plan for decision quality. The output is designed to be run by the team—not admired as a diagram.</p>
               <h3>See ranked choice concentrate</h3>
-              <p>Instant runoff is one way a group can turn ranked preferences into a majority without a separate runoff election. <a href="/simulators/irv/">Watch a weighted IRV simulation</a> — proposal, ballots, and transfers, all in the browser.</p>
+              <p>Instant runoff is one way a group can turn ranked preferences into a majority without a separate runoff election. <a href="/simulators/irv/">Watch a weighted IRV simulation</a>: proposal, ballots, and transfers, all in the browser.</p>
+              <h3>Direct answers on DAO delegation</h3>
+              <dl class="faq-list">
+                <div class="faq-item"><dt>Why does DAO delegation fail in practice?</dt><dd>DAO delegation fails when protocols copy token-voting defaults without defining scope, discretion, compensation, and credible revocation. When attention is unpaid or metrics reward vote count over judgment, power concentrates or turns performative.</dd></div>
+                <div class="faq-item"><dt>What are the five layers of DAO delegation architecture?</dt><dd>In Anode's DAO Delegation Handbook, delegation is modeled across five layers: authority source (who grants power), scope (what decisions are covered), discretion (how much judgment the delegate holds), execution (how decisions take effect), and revocation (how power can be withdrawn).</dd></div>
+                <div class="faq-item"><dt>When should a DAO not use token-holder voting?</dt><dd>Broad token voting performs poorly on high-frequency operational calls, technical parameter tuning, and reversible experiments where few holders have context. Those decisions work better under bounded mandates, expert councils, or optimistic escalation with veto rights.</dd></div>
+              </dl>
               <hr class="article-rule" />
               <p>Decision systems are strongest when they make the next action obvious. See the related work on <a href="/incentive-design/">incentive design</a> and <a href="/coordination-architecture/">coordination architecture</a>, or <a href="mailto:hello@anode.gg">talk to the researchers</a>.</p>
             </article>
