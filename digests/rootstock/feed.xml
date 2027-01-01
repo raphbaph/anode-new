@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://www.anode.gg/digests/rootstock/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Rootstock Collective governance digest: 2027-01-01</title>
+      <link>https://www.anode.gg/digests/rootstock/2027-01-01/</link>
+      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2027-01-01/</guid>
+      <pubDate>Fri, 01 Jan 2027 09:40:00 +0000</pubDate>
+      <description>Three delegate comments in existing Rootstock Collective grant threads; no new topics or proposals.</description>
+    </item>
+    <item>
       <title>Rootstock Collective governance digest: 2026-12-31</title>
       <link>https://www.anode.gg/digests/rootstock/2026-12-31/</link>
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-12-31/</guid>
@@ -208,13 +215,6 @@
       <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-27/</guid>
       <pubDate>Fri, 27 Nov 2026 09:40:00 +0000</pubDate>
       <description>Milestone updates and review continued on the Predge and BitChill grants; no new grant applications or RFCs.</description>
-    </item>
-    <item>
-      <title>Rootstock Collective governance digest: 2026-11-26</title>
-      <link>https://www.anode.gg/digests/rootstock/2026-11-26/</link>
-      <guid isPermaLink="true">https://www.anode.gg/digests/rootstock/2026-11-26/</guid>
-      <pubDate>Thu, 26 Nov 2026 09:40:00 +0000</pubDate>
-      <description>ChronoTrigger and SEEDGov voted For the Winks.fun Milestone 3 initial tranche; review continued on the Predge, 1delta and BitChill grants.</description>
     </item>
   </channel>
 </rss>
