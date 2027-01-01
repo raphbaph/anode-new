@@ -13,7 +13,15 @@ Anode helps groups turn many perspectives into coherent action. Its practice com
 
 ## Primary page
 
-- [Anode — Better systems for collective action](https://www.anode.gg/): An overview of Anode's thesis, practice, research record, and method.
+- [Anode | Governance, incentives, and on-chain coordination](https://www.anode.gg/): An overview of Anode's thesis, active protocol mandates, practice, research record, live tools, and method.
+
+## Active mandates
+
+- Reserve Protocol: Governance facilitator and delegate.
+- Rootstock Collective: Delegate and grant oversight.
+- Compound: Active delegate (https://www.comp.xyz/t/8084).
+- RARI DAO: Delegate (~26.4K veRARI).
+- Summer DAO: Guardian multisig signer on Base.
 
 ## Practice pages
 

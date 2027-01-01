@@ -205,3 +205,21 @@ window.addEventListener("resize", () => { resizeField(); seedField(); });
 resizeField();
 seedField();
 animate(0);
+
+(function hydrateBurnStats() {
+  const totalEl = document.querySelector("[data-burn-total]");
+  const captionEl = document.querySelector("[data-burn-caption]");
+  if (!totalEl && !captionEl) return;
+  fetch("/burn/data.json")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      const total = data && data.totals && Number(data.totals.all);
+      if (!total || !Number.isFinite(total)) return;
+      if (totalEl) totalEl.textContent = `${Math.floor(total / 1e6)}M+`;
+      if (captionEl) {
+        const updated = data.generated_at ? ` · updated ${data.generated_at.split(" ")[0].replace(/-/g, "\u2011")}` : " · updated daily";
+        captionEl.textContent = `${(total / 1e6).toFixed(1)}M RSR burned${updated}`;
+      }
+    })
+    .catch(() => {});
+})();
